@@ -1,13 +1,17 @@
 # Open-Meteo — ฝนรายชั่วโมง + เวลาพระอาทิตย์ขึ้น/ตก (1.3)
 
-รันจากโฟลเดอร์ `Project` (ติดตั้งด้วย `pip install -r Open-Meteo/requirements.txt`)
+รันจากโฟลเดอร์ `Project` (ติดตั้งด้วย `pip install -r web-scrape/Open-Meteo/requirements.txt`)
 
 ```bash
-python3 Open-Meteo/open_meteo.py              # ยิง API + เซฟ raw JSON ทันที (ไม่ถึง 1 นาที)
-python3 Open-Meteo/open_meteo.py --from-raw   # สร้างตารางใหม่จาก raw ที่เซฟไว้ ไม่ยิง API ซ้ำ
+python3 web-scrape/Open-Meteo/open_meteo.py              # ยิง API + เซฟ raw JSON ทันที (ไม่ถึง 1 นาที)
+python3 web-scrape/Open-Meteo/open_meteo.py --from-raw   # สร้างตารางใหม่จาก raw ที่เซฟไว้ ไม่ยิง API ซ้ำ
 ```
 
-**ต้องมีก่อน:** ไฟล์พิกัดกล้องของวิชา (CSV ที่มีคอลัมน์ camera id, lat, lon) ใน `cctv_images/` สคริปต์หาเองแบบเดียวกับ `scrape/osm.py` ถ้าไฟล์อยู่ที่อื่นให้ใส่ `--cameras path/to/file.csv`
+**ต้องมีก่อน:** ไฟล์พิกัดกล้อง สคริปต์หาให้เองตามลำดับนี้:
+1. CSV ที่มีคอลัมน์ lat ใน `cctv_images/`
+2. ถ้าไม่เจอ ใช้ `web-scrape/OpenStreetMap/output/osm_features.csv` ซึ่งอยู่ใน repo แล้ว (มี lat, lon ครบ 100 กล้อง)
+
+ถ้าจะใช้ไฟล์อื่น ให้ใส่ `--cameras path/to/file.csv`
 
 ```
 Open-Meteo/
@@ -46,7 +50,7 @@ Open-Meteo/
 ## ใช้ตอนรวม fact_traffic (1.7)
 
 ```python
-import sys; sys.path.insert(0, "Open-Meteo")
+import sys; sys.path.insert(0, "web-scrape/Open-Meteo")
 from open_meteo import attach_weather
 fact = attach_weather(traffic_10min)   # ต้องมีคอลัมน์ camera_id, slot
 ```

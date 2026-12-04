@@ -2,12 +2,13 @@
 1.3 Open-Meteo: ฝนรายชั่วโมง + sunrise/sunset ตามพิกัดกล้อง (API)
 
 รัน (จากโฟลเดอร์ Project):
-    python3 Open-Meteo/open_meteo.py              # ยิง API แล้วเซฟ raw JSON ทันที
-    python3 Open-Meteo/open_meteo.py --from-raw   # สร้างตารางใหม่จาก raw ที่เซฟไว้ (ไม่ยิง API)
-    ถ้าไฟล์พิกัดกล้องไม่ได้อยู่ใน cctv_images/ ให้ระบุเอง:  python3 Open-Meteo/open_meteo.py --cameras path/to/file.csv
+    python3 web-scrape/Open-Meteo/open_meteo.py              # ยิง API แล้วเซฟ raw JSON ทันที
+    python3 web-scrape/Open-Meteo/open_meteo.py --from-raw   # สร้างตารางใหม่จาก raw ที่เซฟไว้ (ไม่ยิง API)
+    ถ้าไฟล์พิกัดกล้องไม่ได้อยู่ใน cctv_images/ ให้ระบุเอง:  python3 web-scrape/Open-Meteo/open_meteo.py --cameras path/to/file.csv
 
-อ่าน: ไฟล์พิกัดกล้องของวิชา (csv ที่มีคอลัมน์ camera id, lat, lon) ใน cctv_images/ หาให้อัตโนมัติแบบเดียวกับ scrape/osm.py
-ผลลัพธ์ (Open-Meteo/output/):
+อ่าน: ไฟล์พิกัดกล้องของวิชา (csv ที่มีคอลัมน์ camera id, lat, lon) ใน cctv_images/ หาให้อัตโนมัติ
+      ถ้าไม่เจอ ใช้ web-scrape/OpenStreetMap/output/osm_features.csv (มี lat, lon ครบ 100 กล้อง)
+ผลลัพธ์ (web-scrape/Open-Meteo/output/):
     raw/*.json            response ดิบจาก API (เผื่อ API เปลี่ยนก่อนวันส่ง)
     weather_om.parquet    1 แถว = กล้อง x ชั่วโมง
         camera_id, grid_id, grid_lat, grid_lon, hour_end, date, precipitation, rain, showers,
@@ -17,7 +18,7 @@
     rain_events.csv       ช่วงฝนตก (เริ่ม-หยุด) ระดับเมือง ใช้กับ lag ใน A2
 
 ใช้ตอนรวม fact_traffic (1.7):
-    import sys; sys.path.insert(0, "Open-Meteo")
+    import sys; sys.path.insert(0, "web-scrape/Open-Meteo")
     from open_meteo import attach_weather
     fact = attach_weather(traffic_10min)   # ต้องมี camera_id, slot
 
@@ -46,9 +47,12 @@ SOURCES = {
     # ERA5 reanalysis (กริดหยาบกว่า ราว 25 กม.) ไว้ใช้สำรอง
     "archive": ("https://archive-api.open-meteo.com/v1/archive", ["precipitation", "rain"]),
 }
-ROOT = Path(__file__).resolve().parents[1]          # โฟลเดอร์ Project
+HERE = Path(__file__).resolve().parent              # โฟลเดอร์ Open-Meteo
+# โฟลเดอร์ Project = โฟลเดอร์แม่ที่มี step1/ (หาเอง ย้าย Open-Meteo ไปไว้ที่ไหนก็ยังทำงาน)
+ROOT = next((p for p in HERE.parents if (p / "step1").is_dir()), HERE.parents[1])
 IMG_DIR = ROOT / "cctv_images"
-OUT = ROOT / "Open-Meteo" / "output"
+OUT = HERE / "output"
+OSM_FEATURES = HERE.parent / "OpenStreetMap" / "output" / "osm_features.csv"   # มี camera_id, lat, lon
 TZ = "Asia/Bangkok"
 BKK_OFFSET = 7 * 3600
 STUDY_START, STUDY_END = "2026-08-25", "2026-08-31"
@@ -61,17 +65,19 @@ ENC = "utf-8-sig"
 
 # ---------------------------------------------------------------- 1) จุดที่จะยิง request
 def norm_id(v) -> str:
-    """'011', 'CAM11', 11.0 -> '11' ให้ตรงกับ camera_id ใน step1 (เหมือน scrape/osm.py)"""
+    """'011', 'CAM11', 11.0 -> '11' ให้ตรงกับ camera_id ใน step1 (เหมือน OpenStreetMap/osm.py)"""
     m = re.search(r"\d+", str(v).split(".")[0])
     return str(int(m.group())) if m else str(v).strip()
 
 
 def find_camera_csv() -> Path:
-    """หา csv ที่มีคอลัมน์ lat/latitude ใน cctv_images/ (เหมือน scrape/osm.py)"""
+    """หา csv ที่มีคอลัมน์ lat/latitude ใน cctv_images/ (เหมือน OpenStreetMap/osm.py)"""
     for p in sorted(IMG_DIR.glob("*.csv")) + sorted(IMG_DIR.glob("*/*.csv")):
         cols = pd.read_csv(p, nrows=0).columns.str.lower().str.strip()
         if "lat" in cols or "latitude" in cols:
             return p
+    if OSM_FEATURES.exists():   # ไม่มีไฟล์ใน cctv_images/ -> ใช้พิกัดจากผลของ OpenStreetMap ที่อยู่ใน repo
+        return OSM_FEATURES
     raise SystemExit("ไม่เจอไฟล์พิกัดกล้องใน cctv_images/ ให้ระบุด้วย --cameras path/to/file.csv")
 
 
