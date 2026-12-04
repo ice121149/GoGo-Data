@@ -11,6 +11,7 @@ OUT_01 = OUT_DIR / "01_parse_qc"       # images.parquet, images_raw.parquet, cov
 OUT_02 = OUT_DIR / "02_camera_audit"   # audit_sheets/, camera_audit.csv
 OUT_03 = OUT_DIR / "03_preprocess"     # preprocess_examples.jpg
 OUT_04 = OUT_DIR / "04_detect"         # detections.parquet, processed.parquet, preview/
+OUT_05 = OUT_DIR / "05_roi"            # roi.json, preview/
 SLOTS_PER_DAY = 90                              # 06:00–20:50 ทุก 10 นาที
 
 # เวลาพระอาทิตย์ขึ้น/ตกโดยประมาณของ กทม. ปลาย ส.ค. (ภายหลังแทนด้วยค่าจาก Open-Meteo)

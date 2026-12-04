@@ -1,0 +1,17 @@
+{
+  "model": "yolo11m.pt",
+  "imgsz": 640,
+  "conf": 0.1,
+  "iou": 0.7,
+  "device": "mps",
+  "ultralytics": "8.4.226",
+  "vehicle_group": {
+    "1": "two_wheel",
+    "3": "two_wheel",
+    "2": "four_plus",
+    "5": "four_plus",
+    "6": "four_plus",
+    "7": "four_plus"
+  },
+  "started": "2026-12-05T01:30:03"
+}

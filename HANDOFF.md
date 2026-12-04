@@ -1,0 +1,140 @@
+# ส่งต่องาน Bangkok Pulse — สถานะ ณ ส. 5 ธ.ค. 2026 03:00
+
+> อ่านไฟล์นี้ก่อนเริ่มทำต่อ · รายละเอียดแต่ละ script และคอลัมน์ทุกไฟล์อยู่ใน [`step1/README.md`](step1/README.md) · แผนภาพรวมอยู่ใน [`GoGo Data v2.md`](GoGo%20Data%20v2.md)
+> **ส่งงาน อา. 6 ธ.ค. 2026**
+
+---
+
+## 1. ทำอะไรเสร็จแล้ว
+
+ทำตามหัวข้อ 1.1 ใน `GoGo Data v2.md` ครบขั้น 1–8 แล้ว (ส่วนภาพ CCTV → กรอบรถ)
+
+| ขั้น | script | ผลลัพธ์หลัก | สถานะ |
+| --- | --- | --- | --- |
+| 1–6 Parse + ตรวจคุณภาพภาพ | `step1/01_parse_qc.py` | `step1/output/01_parse_qc/images.parquet` | ✅ ใช้ได้ 60,197 / 61,319 ภาพ (98%) |
+| Camera audit | `step1/02_camera_audit.py` | `step1/output/02_camera_audit/camera_audit.csv` | ✅ กรอกครบ 100 กล้อง ตรวจแล้ว (`review = ok`) |
+| Preprocess | `step1/03_preprocess.py` (+ สำเนา `preprocess.py`) | ฟังก์ชัน `preprocess()` | ✅ ใช้ใน YOLO แล้ว |
+| 7 YOLO | `step1/04_detect.py` | `step1/output/04_detect/detections.parquet` | ✅ ครบทุกภาพ 865,386 กรอบ |
+| 8 ROI | `step1/05_draw_roi.py` | `step1/output/05_roi/roi.json` | ✅ ครบ 99 กล้อง (ข้ามกล้อง 301) |
+
+**ยังไม่ได้ทำ:** ขั้น 8.5–12 (นับรถใน ROI → density) / validation นับมือ / รวมกับข้อมูลอากาศ, OSM, Traffy (หัวข้อ 1.7) / วิเคราะห์ A1–A5 / dashboard / สไลด์ / วิดีโอ
+
+---
+
+## 2. เตรียมเครื่อง (ครั้งแรก)
+
+```bash
+git clone https://github.com/ice121149/GoGo-Data.git
+cd GoGo-Data
+python3 -m venv .venv
+source .venv/bin/activate          # ต้องรันบรรทัดนี้ทุกครั้งที่เปิด Terminal ใหม่
+pip install -r step1/requirements.txt
+```
+
+* **ภาพดิบ `cctv_images/` ไม่อยู่ใน GitHub** (1.6 GB) ให้โหลดจาก Google Drive ของวิชา แล้ววางไว้ที่ `cctv_images/<camera_id>/*.jpg` ในโฟลเดอร์ repo
+* **ไม่ต้องรัน YOLO ใหม่** เพราะ `detections.parquet` อยู่ใน repo แล้ว
+* ขั้นนับรถ (ขั้น 9–11) **ไม่ต้องใช้ภาพดิบ** ใช้แค่ `images.parquet` + `detections.parquet` + `roi.json` + `camera_audit.csv` ส่วนงานที่ต้องดูภาพ (validation, แก้ ROI) ต้องมี `cctv_images/`
+* ถ้า Terminal ขึ้น `(base)` ของ conda แล้วเจอ `No module named 'cv2'` แปลว่ายังไม่ได้ `source .venv/bin/activate`
+
+---
+
+## 3. ไฟล์ที่ต้องใช้ทำต่อ (ข้อมูลหลัก 4 ไฟล์)
+
+| ไฟล์ | 1 แถว = | คอลัมน์ที่ใช้บ่อย |
+| --- | --- | --- |
+| `step1/output/01_parse_qc/images.parquet` | 1 ภาพ | `path`, `camera_id`, `slot`, `quality_flag`, `light` (day/twilight/night), `day_type` (weekday/weekend), `date`, `hour` |
+| `step1/output/04_detect/detections.parquet` | 1 กรอบที่ YOLO เจอ | `path`, `camera_id`, `slot`, `cls_name`, `vehicle_group` (two_wheel/four_plus/other), `conf`, `bx`, `by` (จุดล้อแตะถนน), `img_w`, `img_h` |
+| `step1/output/04_detect/processed.parquet` | 1 ภาพที่รัน YOLO แล้ว | ใช้แยก "ภาพที่ไม่เจอรถ (= 0 คัน)" กับ "ไม่มีภาพ (= NaN)" |
+| `step1/output/05_roi/roi.json` | 1 กล้อง | `regions[].name` (road / junction / toward / away), `regions[].points` (พิกัด pixel), `img_w`, `img_h` |
+| `step1/output/02_camera_audit/camera_audit.csv` | 1 กล้อง | `view_type`, `direction_in_out`, `pair_id`, `lanes_per_dir`, `usable`, `issues` |
+
+---
+
+## 4. ข้อตกลงที่ใช้แล้ว (ทำต่อให้ตรงกัน)
+
+* **เวลา:** ใช้เวลาจากชื่อไฟล์ (`ts`) ไม่ใช่เวลาบน overlay ของภาพ (บางกล้องคลาด 5–10 นาที กล้อง 212, 556 นาฬิกาผิดทั้งปี) · `slot` = **ปัดลง** เป็นช่อง 10 นาที
+* **ใช้เฉพาะภาพ `quality_flag == "ok"`** (ตัด frozen 550, placeholder 537, glitch 35 ภาพ)
+* **ช่องเวลาที่ไม่มีภาพให้เป็น NaN ห้ามเติม 0** (0 = ถนนโล่ง) · ภาพที่อยู่ใน `processed.parquet` แต่ไม่มีกรอบ = 0 คันจริง
+* **class:** นับรถจาก `vehicle_group` เท่านั้น (`two_wheel` = bicycle + motorcycle / `four_plus` = car, bus, truck, **train**) เพราะ YOLO ชอบทายรถ SUV/รถเมล์มุมสูงเป็น train · `other` (person ฯลฯ) ไม่นับ
+* **conf threshold:** เริ่มที่ 0.25 (YOLO เก็บไว้ถึง 0.1) แล้วปรับด้วยผล validation
+* **ROI:** เช็กจุด (`bx`, `by`) ว่าอยู่ใน polygon ไหน (`cv2.pointPolygonTest` หรือ `matplotlib.path.Path`) · ถ้า `img_w`/`img_h` ของภาพไม่ตรงกับใน `roi.json` ให้ปรับพิกัดตามสัดส่วน (กล้อง 395 ภาพ 348×261)
+* **ขาเข้า = มุ่งเข้าใจกลางเมือง** · กรอบ `toward` = รถวิ่งเข้าหากล้อง (ฝั่งขวาของภาพ เพราะไทยขับชิดซ้าย) / `away` = วิ่งออกจากกล้อง
+* **กล้องคู่ 8 คู่ (ใช้ใน A1):**
+
+| คู่ | ขาเข้า | ขาออก | ถนน |
+| --- | --- | --- | --- |
+| P1 | 137 | 136 | ลาดพร้าว (ใกล้บิ๊กซี) |
+| P2 | 176 | 177 | พหลโยธิน (สวนจตุจักร) |
+| P3 | 178 | 179 | พหลโยธิน (รพ.พญาไท) |
+| P4 | 224 | 225 | รัชดาฯ (ศาลอาญา) |
+| P5 | 126 | 127 | รัชดาฯ ซอย 30 |
+| P6 | 1132 | 1078 | เจริญนคร (วัดสุวรรณ) |
+| P7 | 70 | 1361 | สามเสน (ธปท.) |
+| P8 | 233 | 1063 | ถนนข้างพระตำหนักจิตรลดาฯ |
+
+---
+
+## 5. เรื่องที่ยังค้าง / ต้องระวัง
+
+* **กล้อง 233 (คู่ P8)** เห็นรถสองทิศ ROI แบ่งเป็น `away` / `toward` ไว้ **ต้องเลือกว่าฝั่งไหนคือขาเข้า** ก่อนทำ A1
+* กล้อง 150, 256, 939 แยกทิศไม่ชัด ROI เป็น `road` กรอบเดียว (ใช้กับ A2/A3 ได้ ไม่ใช้ใน A1)
+* ROI 66 กล้องเป็นร่าง (`source = claude_draft`) 33 กล้องคนในทีมตรวจแล้ว (`checked`) ดูภาพตรวจได้ที่ `step1/output/05_roi/preview/`
+* **YOLO นับมอเตอร์ไซค์ได้น้อยกว่าความจริง** และกลางคืนเจอรถแค่ครึ่งหนึ่งของกลางวัน → ต้องวัดค่า k (YOLO ÷ นับมือ) แยกตามสภาพตอน validate (ดูหัวข้อ "จุดเสี่ยง" ใน `GoGo Data v2.md`)
+* กล้องที่ค้างบ่อย (coverage ~80%): 150, 206, 938, 939 · กล้อง 169, 500, 630 มีภาพ glitch (630 ตัวจับยังจับไม่ได้)
+* เครื่องมือวาด ROI บนหน้าเว็บ (`05_roi_web.py`, `05_merge_roi.py`) **ไม่อยู่ใน GitHub** ถ้าต้องแก้ ROI ให้ขอไฟล์จาก Ice หรือใช้ `05_draw_roi.py` (หน้าต่าง OpenCV อาจค้างบน Mac)
+
+---
+
+## 6. ขั้นต่อไป (เรียงตามความสำคัญ)
+
+### 6.1 นับรถใน ROI → ตาราง density (ขั้น 8.5–11) ← ทำก่อน ทุกการวิเคราะห์ต้องใช้
+
+ข้อเสนอ: เขียน `step1/06_count_density.py` → `step1/output/06_density/traffic_10min.parquet`
+
+1. โหลด `detections` → กรอง `vehicle_group != "other"` และ `conf >= 0.25`
+2. เช็ก (`bx`, `by`) ว่าอยู่ใน ROI ไหนของกล้องนั้น → ได้คอลัมน์ `region` (ไม่อยู่ในกรอบไหน = ทิ้ง)
+3. **static filter** ตัดรถจอด: กรอบที่ IoU > 0.8 กับกรอบในภาพก่อนหน้าของกล้องเดียวกัน ติดกันเกิน 6 ช่อง (1 ชั่วโมง) = รถจอด
+4. รวมต่อ `camera_id × region × slot`: `n_two_wheel`, `n_four_plus`, `pcu` (2 ล้อ 0.5 / รถยนต์ 1 / bus, truck 2.5)
+5. สร้างตารางช่องเวลาครบทุกช่อง (06:00–20:50 × 7 วัน) ช่องที่ไม่มีภาพ ok = NaN
+6. `density = pcu ÷ P95 ของกล้อง+region นั้น` และ `density_smooth` = rolling median 3 ช่อง (ทางแยกใช้ 6 ช่อง)
+7. ใส่ `direction` (in/out) จาก `camera_audit.direction_in_out` (กรอบ road) หรือจากชื่อกรอบ (toward/away) และ `pair_id`
+
+### 6.2 Validation (ขั้น 12) — ทำคู่กันได้
+
+1. สุ่ม 100 ภาพแบบแบ่งกลุ่ม (กลางวัน / กลางคืน / ฝนตก / รถแน่น อย่างละ 25) กระจายหลายกล้อง
+2. วาดกรอบจาก `detections.parquet` ทับภาพ + วาด ROI แล้วนับมือเฉพาะใน ROI: จด `missed` (YOLO ไม่เจอ) และ `false` (ตีผิด/รถจอด)
+3. แบ่ง tune 60 / test 40 **แยกตามกล้อง** · คำนวณ `k = YOLO ÷ จำนวนจริง` แยกตามสภาพ + bootstrap · รายงาน MAE และ k ของชุด test ในวิดีโอ
+
+### 6.3 รวมข้อมูลอากาศและข้อมูลเสริม (หัวข้อ 1.7)
+
+ฝนรายชั่วโมงจาก Open-Meteo: ค่าแถว HH:00 = ฝนของ**ชั่วโมงก่อนหน้า** → slot 14:10 ต้องจับกับแถว 15:00 (ปัดขึ้น) และใช้ `timezone=Asia/Bangkok` · คอลัมน์ segmentation ตามหัวข้อ 2 ใน `GoGo Data v2.md`
+
+### 6.4 วิเคราะห์ A1–A5 → dashboard → สไลด์ → วิดีโอ
+
+ตามหัวข้อ 3 และ 5–6 ใน `GoGo Data v2.md`
+
+---
+
+## 7. ใช้ Git ร่วมกัน
+
+```bash
+git pull --rebase --autostash origin main   # ดึงงานเพื่อนก่อนเริ่มทำ และก่อน push ทุกครั้ง
+git add <ไฟล์ที่แก้>
+git commit -m "อธิบายสั้น ๆ"
+git push
+```
+
+* ไฟล์ที่ไม่ขึ้น GitHub (อยู่ใน `.gitignore`): `cctv_images/`, `.venv/`, `*.pt`, `step1/output/_to_delete/`, `04_detect/parts/`, `04_detect/preview/`, `images_raw.parquet`
+* GitHub ไม่รับไฟล์ใหญ่เกิน 100 MB ถ้าใหญ่กว่านั้นให้แชร์ผ่าน Drive
+* ถ้า push แล้วขึ้น `rejected (fetch first)` = มีคนอื่น push ก่อน ให้ `git pull --rebase --autostash origin main` แล้ว push ใหม่
+
+---
+
+## 8. สิ่งที่ต่างจาก `GoGo Data v2.md` (เปลี่ยนระหว่างทำจริง)
+
+* ช่อง 10 นาทีใช้**ปัดลง** (ไม่ใช่ปัดใกล้สุด) เพราะบางกล้องถ่ายตอน :05/:15 แล้วชนช่องกัน
+* ภาพค้างตรวจด้วยความต่างทีละ pixel กับภาพก่อนหน้า (phash ใช้จับภาพ placeholder แทน) · เพิ่ม flag `placeholder` และ `glitch`
+* **ห้ามตัดภาพด้วยขนาดไฟล์อย่างเดียว** เพราะภาพฝนตกหนักก็ไฟล์เล็ก
+* YOLO ใช้ `yolo11m` + `imgsz 640` (1280 เจอรถน้อยกว่า) + `conf 0.1` เก็บทุก class + นับ train เป็นรถ
+* ไม่ mask แถบตัวหนังสือ (ทับถนนช่วงใกล้กล้อง) ให้ ROI หยุดเหนือแถบแทน
+* Validation ย้ายมาทำทันทีหลัง YOLO (ไม่ใช่ขั้นสุดท้าย) และแบ่ง tune/test

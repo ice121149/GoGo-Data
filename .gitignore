@@ -19,6 +19,8 @@ step1/output/04_detect/benchmark_preview/
 # ไฟล์ระบบ Mac
 .DS_Store
 
-# เอกสารแผนงานภายในกลุ่ม (ไม่อัปขึ้น GitHub)
+# เอกสารแผนงานฉบับแรก (ไม่อัปขึ้น GitHub) — ฉบับเต็ม GoGo Data v2.md อัปขึ้นไปแล้ว
 /GoGo Data.md
-/GoGo Data v2.md
+
+# หน้าเว็บวาด ROI ที่ฝังภาพไว้ (script สร้างอยู่ใน step1/output/_to_delete/to_delete_from_05/)
+step1/output/05_roi/roi_tool.html
