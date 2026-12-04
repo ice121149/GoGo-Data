@@ -1,0 +1,7 @@
+ultralytics>=8.3
+pandas
+pyarrow
+numpy
+opencv-python
+pillow
+imagehash

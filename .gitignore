@@ -1,0 +1,24 @@
+# สภาพแวดล้อม Python (สร้างใหม่ได้ด้วย pip install -r step1/requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# ภาพดิบ 1.6 GB / 61k ไฟล์ ใหญ่เกินสำหรับ GitHub (โหลดจาก Google Drive ของวิชา)
+cctv_images/
+
+# ไฟล์ model YOLO (ดาวน์โหลดอัตโนมัติตอนรัน)
+*.pt
+
+# ผลลัพธ์ที่สร้างใหม่ได้ หรือเป็นไฟล์ชั่วคราว
+step1/output/_to_delete/
+step1/output/01_parse_qc/images_raw.parquet
+step1/output/04_detect/parts/
+step1/output/04_detect/preview/
+step1/output/04_detect/benchmark_preview/
+
+# ไฟล์ระบบ Mac
+.DS_Store
+
+# เอกสารแผนงานภายในกลุ่ม (ไม่อัปขึ้น GitHub)
+/GoGo Data.md
+/GoGo Data v2.md
