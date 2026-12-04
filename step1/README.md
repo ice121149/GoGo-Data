@@ -7,6 +7,7 @@ python3 step1/01_parse_qc.py        # parse ชื่อไฟล์ + ตรว
 python3 step1/02_camera_audit.py    # ทำ contact sheet + camera_audit.csv
 python3 step1/03_preprocess.py      # ทำภาพตัวอย่าง before/after ของการ preprocess
 python3 step1/04_detect.py          # รัน YOLO ทุกภาพที่ใช้ได้ (นาน ดูหัวข้อ "วิธีรัน YOLO บน Mac")
+python3 step1/roi.py draw --who <ชื่อ>  # วาด ROI ขาเข้า/ขาออก ทีละกล้อง (ดูหัวข้อ roi.py)
 ```
 
 ปรับเกณฑ์ที่หัวไฟล์ `01_parse_qc.py` แล้วรัน `python3 step1/01_parse_qc.py --flags-only` (ไม่ต้องอ่านภาพใหม่)
@@ -34,6 +35,9 @@ step1/
     ├── 04_detect/              ← จาก 04_detect.py (อ่าน 01_parse_qc/)
     │   ├── detections.parquet, processed.parquet, run_info.json
     │   └── preview/, benchmark_preview/, parts/
+    ├── 05_roi/                 ← จาก roi.py (อ่าน 01_parse_qc/, 02_camera_audit/)
+    │   ├── roi.json
+    │   └── review/<camera_id>.png
     └── _to_delete/             ← ไฟล์ตรวจสอบชั่วคราว ลบได้
 ```
 
@@ -193,6 +197,54 @@ step1/
 | `area_frac` | พื้นที่กรอบ ÷ พื้นที่ภาพ (ใช้กรองกรอบเล็กหรือใหญ่ผิดปกติ) |
 
 คอลัมน์ `processed.parquet`: `path`, `camera_id`, `slot`, `light`, `img_w`, `img_h`, `n_boxes` (กรอบทุก class ที่ conf ≥ 0.1), `n_veh_conf25` (จำนวนรถที่ conf ≥ 0.25)
+
+### `roi.py` — วาด ROI และแยกทิศรถ (step 5 / ขั้นที่ 8)
+
+**ทำอะไร:** เปิดภาพทีละกล้องให้คลิกวาด polygon ของเลน**ขาเข้า** (เขียว) / **ขาออก** (แดง) / **ถนนที่ไม่รู้ทิศ** (เหลือง ใช้กับกล้อง one_side ที่ `direction_in_out = unknown`) แล้วเก็บลง `output/05_roi/roi.json`
+- เลือกเฉพาะกล้องที่ `usable` เป็น `yes` / `partial` โดยกล้องคู่ (P1–P8) มาก่อน ตามด้วยกล้อง `both` ก่อนกล้องอื่น
+- ใช้ภาพที่ `quality_flag == "ok"` วันธรรมดาที่ใกล้เที่ยงก่อน และขยายภาพ 352×288 ให้ใหญ่ขึ้นเพื่อให้คลิกง่าย
+- กด Enter แล้วบันทึกทันที ถ้าปิดกลางทาง รันใหม่จะทำต่อจากกล้องที่ค้างไว้
+
+**ต้องมีก่อน:** `01_parse_qc/images.parquet`, `02_camera_audit/camera_audit.csv` และโฟลเดอร์ `cctv_images/`
+ต้องติดตั้ง `opencv-python` ตัวปกติ (ตัว headless เปิดหน้าต่างไม่ได้)
+
+```bash
+python3 step1/roi.py draw --who sun          # วาด (เติม --only 136 137 ถ้าจะทำบางกล้อง, --redo ถ้าจะวาดใหม่)
+python3 step1/roi.py review                  # วาด polygon ทับภาพ -> output/05_roi/review/*.png ให้อีกคนตรวจ
+python3 step1/roi.py check --who ice         # ตรวจแล้ว ใส่ชื่อคนตรวจ
+```
+
+| ปุ่ม | ทำอะไร |
+| --- | --- |
+| คลิกซ้าย / คลิกขวา | เพิ่มจุด / ลบจุดล่าสุด |
+| `i` / `o` / `r` | วาด IN / OUT / ROAD |
+| `c` | ล้าง polygon ที่กำลังวาด |
+| `f` / `b` | ภาพถัดไป / ก่อนหน้า (ถ้าภาพมืด หรือรถบังเส้นเลน) |
+| `Enter` | บันทึก |
+| `k` | ข้าม |
+| `q` | ออก |
+
+**เทคนิคการวาด:**
+- ระบบดูว่ารถอยู่ใน polygon ไหนจาก**จุดกึ่งกลางขอบล่างของกรอบ** (`bx`, `by`) จึงต้องวาดให้ครอบผิวถนนที่ล้อแตะ
+- ไม่รวมไหล่ทางที่รถจอด และทางเท้า
+- ให้ polygon หยุด**เหนือแถบตัวหนังสือด้านล่าง**
+- ไม่ต้องวาดไปจนถึงช่วงไกลมาก ๆ ที่รถเล็กจน YOLO นับพลาด
+
+**ใช้ในขั้น 8** (แยกทิศ + ตัดรถนอกถนน):
+
+```python
+import sys; sys.path.insert(0, "step1")
+from roi import assign_direction
+det = assign_direction(pd.read_parquet("step1/output/04_detect/detections.parquet"))
+```
+
+ได้คอลัมน์ `direction` ค่าใดค่าหนึ่งดังนี้:
+- `in` / `out`: อยู่ในเลนขาเข้า / ขาออก
+- `road`: อยู่บนถนนของกล้องที่ไม่รู้ทิศ
+- `none`: อยู่นอกถนน ตัดทิ้งได้
+- `no_roi`: กล้องนั้นยังไม่ได้วาด
+
+ถ้ากล้องเปลี่ยนขนาดภาพ ระบบจะ scale จุดตาม `img_w`, `img_h` ให้เอง
 
 ## วิธีรัน YOLO บน Mac
 
