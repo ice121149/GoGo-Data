@@ -1,20 +1,17 @@
-# Scrape — ข้อมูลเสริมจากภายนอก
+# OpenStreetMap — สถานที่รอบกล้อง + จำนวนเลน (1.5)
 
-รันจากโฟลเดอร์ `Project` (ติดตั้งด้วย `pip install -r scrape/requirements.txt`)
+รันจากโฟลเดอร์ `Project` (ติดตั้งด้วย `pip install -r OpenStreetMap/requirements.txt`)
 
 ```bash
-python3 scrape/osm.py        # 1.5 OpenStreetMap: สถานที่รอบกล้อง + จำนวนเลน (~1–3 นาที)
+python3 OpenStreetMap/osm.py   # ยิง Overpass API + เซฟ raw JSON (~1–3 นาที) รันซ้ำจะใช้ raw เดิม
 ```
 
-ผลลัพธ์ของแต่ละ script อยู่ใต้ `scrape/output/<ชื่อแหล่ง>/` และเก็บข้อมูลดิบไว้ใน `raw/` เผื่อเว็บล่มหรือเปลี่ยน API ก่อนวันส่ง
-
 ```
-scrape/
+OpenStreetMap/
 ├── osm.py, README.md, requirements.txt
 └── output/
-    └── osm/                    ← จาก osm.py
-        ├── osm_features.parquet, osm_features.csv
-        └── raw/osm_pois.json, raw/osm_roads.json
+    ├── raw/osm_pois*.json, raw/osm_roads.json   response ดิบจาก Overpass
+    └── osm_features.parquet / .csv              1 แถว = 1 กล้อง
 ```
 
 ## `osm.py` — OpenStreetMap (Overpass API)
@@ -25,7 +22,7 @@ scrape/
 
 **วิธีทำ:** ยิง Overpass 2 ครั้ง (สถานที่ทั้งหมด และถนนสายหลักทั้งหมดในกรอบที่ครอบทุกกล้อง) แล้วคำนวณระยะในเครื่อง ไม่ต้องยิงทีละกล้อง
 
-* รันซ้ำจะใช้ไฟล์ใน `raw/` ไม่ยิงใหม่ ถ้าต้องการดึงใหม่ให้ลบไฟล์ใน `raw/` ก่อน
+* รันซ้ำจะใช้ไฟล์ใน `output/raw/` ไม่ยิงใหม่ ถ้าต้องการดึงใหม่ให้ลบไฟล์ใน `output/raw/` ก่อน
 
 #### `osm_features.parquet` / `.csv` (1 แถว = 1 กล้อง, 100 แถว)
 

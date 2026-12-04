@@ -2,10 +2,10 @@
 ขั้นที่ 1.5: OpenStreetMap (Overpass API) -> ข้อมูลรอบกล้อง
 นับสถานที่ในรัศมี 500 ม. ของแต่ละกล้อง + หาถนนสายหลักที่ใกล้กล้องที่สุดและจำนวนเลนต่อทิศ
 
-รัน (จากโฟลเดอร์ Project):  python3 scrape/osm.py
-    ถ้าไฟล์พิกัดกล้องไม่ได้อยู่ใน cctv_images/ ให้ระบุเอง:  python3 scrape/osm.py --cameras path/to/cameras.csv
+รัน (จากโฟลเดอร์ Project):  python3 OpenStreetMap/osm.py
+    ถ้าไฟล์พิกัดกล้องไม่ได้อยู่ใน cctv_images/ ให้ระบุเอง:  python3 OpenStreetMap/osm.py --cameras path/to/cameras.csv
 อ่านจาก step1/output/02_camera_audit/camera_audit.csv (รายชื่อกล้อง 100 ตัว + lanes_per_dir ที่นับจากภาพ)
-ผลลัพธ์ (scrape/output/osm/):
+ผลลัพธ์ (OpenStreetMap/output/):
     osm_features.parquet / .csv   1 แถว = 1 กล้อง (A1 ใช้จำนวนเลน, A3/A4 ใช้จำนวนสถานที่)
     raw/osm_pois.json, raw/osm_roads.json   ข้อมูลดิบจาก Overpass (รันซ้ำจะใช้ไฟล์นี้ ลบทิ้งถ้าต้องการดึงใหม่)
 """
@@ -22,7 +22,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]      # โฟลเดอร์ Project
 IMG_DIR = ROOT / "cctv_images"
 AUDIT_CSV = ROOT / "step1" / "output" / "02_camera_audit" / "camera_audit.csv"
-OUT = ROOT / "scrape" / "output" / "osm"
+OUT = ROOT / "OpenStreetMap" / "output"
 RAW = OUT / "raw"
 
 ENDPOINTS = [
