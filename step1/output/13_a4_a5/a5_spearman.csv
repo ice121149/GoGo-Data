@@ -1,0 +1,4 @@
+traffy,n,rho,ci_lo,ci_hi,p,cams_with_any
+traffy_traffic_500m,99,0.0151,-0.1767,0.2096,0.8822,51
+traffy_road_500m,99,0.1839,-0.0161,0.3786,0.0684,91
+traffy_count_500m,99,0.1304,-0.0836,0.3251,0.1983,95

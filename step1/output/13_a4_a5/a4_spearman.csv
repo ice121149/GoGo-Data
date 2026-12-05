@@ -1,0 +1,11 @@
+subset,delta,n,mean_delta,rho,ci_lo,ci_hi,p
+dry_only,delta_drop_off,99,0.2372,0.0646,-0.1412,0.2583,0.5251
+dry_only,delta_pick_up,77,0.0634,0.1356,-0.1012,0.3547,0.2398
+dry_only,delta_school,77,0.156,0.134,-0.1069,0.3589,0.2452
+dry_only,delta_none,99,0.0953,-0.052,-0.247,0.142,0.6094
+dry_only,school_minus_none,77,0.0586,0.1634,-0.0774,0.3904,0.1556
+all,delta_drop_off,99,0.2371,0.075,-0.1314,0.2644,0.4605
+all,delta_pick_up,99,0.123,0.0496,-0.1414,0.2342,0.6258
+all,delta_school,99,0.18,0.0397,-0.1572,0.2367,0.6967
+all,delta_none,99,0.0794,-0.012,-0.2103,0.1828,0.9063
+all,school_minus_none,99,0.1007,0.0859,-0.1145,0.279,0.3978

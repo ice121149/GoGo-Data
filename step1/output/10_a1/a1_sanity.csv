@@ -1,0 +1,10 @@
+﻿pair_id,in_cam,out_cam,road,road_class,imb_am,imb_pm,expected
+P1,137/road,136/road,Lat Phrao Road,eligible,1.936,-0.207,True
+P2,176/road,177/road,Phahon Yothin Road,eligible,-1.044,0.349,False
+P3,178/road,179/road,Phahon Yothin Road,eligible,0.241,0.326,False
+P4,224/road,225/road,Ratchadaphisek Road,eligible,-0.662,0.775,False
+P5,126/road,127/road,Ratchadaphisek Road,eligible,-0.612,-0.171,False
+P6,1132/road,1078/road,Charoen Nakhon Road,eligible,-0.903,-0.176,False
+P7,70/road,1361/road,Sam Sen Road,not_eligible,-0.117,-0.991,False
+P8,233/toward,233/away,Rama V Road,eligible,0.921,-3.745,True
+P8b,233/toward,1063/road,Rama V Road,eligible,-0.885,-3.644,False

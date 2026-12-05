@@ -1,0 +1,100 @@
+﻿camera_id,road,n_school,traffy_traffic_500m,traffy_road_500m,traffy_count_500m,peak_density
+11,Ratchawithi Road,2,3,9,12,0.5186
+18,Pradiphat Road,0,0,3,3,0.5621
+26,Mahaisawan Road,1,0,6,6,0.5486
+32,Intharaphithak Road,3,0,3,3,0.33
+36,Ratchaphruek Road,2,4,7,13,0.5608
+68,Worachak Road,3,1,5,6,0.5096
+70,Sam Sen Road,4,1,2,6,0.4044
+75,Ratchadaphisek Road,0,0,5,5,0.631
+82,Ratchaprarop Road,1,4,27,33,0.3703
+88,Chan Road,4,1,13,14,0.4549
+112,Thiam Ruam Mit Road,1,2,15,17,0.6584
+118,Sutthisan Winitchai Road,0,0,10,10,0.5792
+119,Ratchadaphisek Road,0,0,10,10,0.4808
+120,Sutthisan Winitchai Road,0,0,10,10,0.5535
+123,Lat Phrao Road,0,0,5,5,0.5301
+124,Lat Phrao Road,0,0,5,5,0.618
+125,Ratchadaphisek Road,0,0,5,5,0.4981
+126,Ratchadaphisek Road,0,0,1,1,0.3172
+127,Ratchadaphisek Road,0,0,1,1,0.4172
+135,Ratchadaphisek Road,0,0,6,6,0.4889
+136,Lat Phrao Road,0,0,4,5,0.3724
+137,Lat Phrao Road,0,0,4,5,0.4908
+139,Phahon Yothin Road,1,1,4,6,0.5537
+141,Vibhavadi Rangsit Road,1,3,0,4,0.5524
+150,Rama VI Road,1,2,3,5,0.6732
+158,Charoen Nakhon Road,4,0,5,5,0.4345
+169,Wong Sawang Road,3,0,5,5,0.4225
+170,Phahon Yothin Road,0,1,5,11,0.3332
+176,Phahon Yothin Road,1,1,5,6,0.3705
+177,Kamphaeng Phet 1 Road,1,1,4,5,0.3574
+178,Phahon Yothin Road,0,3,9,13,0.3767
+179,Phahon Yothin Road,0,3,9,12,0.4027
+186,Ratchadaphisek Road,0,0,6,6,0.3529
+188,Rama III Road,2,2,3,5,0.6786
+194,Sathon Nuea Road,2,2,6,9,0.4775
+196,Naradhiwas Rajanagarindra Road,1,0,1,1,0.5835
+206,Naradhiwas Rajanagarindra Road,2,0,1,1,0.3234
+211,Ratchadaphisek Road,0,0,4,5,0.5056
+212,Ratchadaphisek Road,0,2,14,17,0.3446
+215,Ratchadaphisek Road,2,0,9,9,0.4633
+219,Ratchadaphisek Road,2,1,11,12,0.6197
+224,Ratchadaphisek Road,0,0,34,35,0.4409
+225,Ratchadaphisek Road,0,0,34,35,0.414
+228,Luang Road,4,2,10,13,0.3647
+230,Rama V Road,4,1,0,1,0.3621
+233,Rama V Road,2,0,1,2,0.2856
+239,Phaya Thai Road,15,1,1,2,0.3105
+250,Phetchaburi Road,3,5,12,19,0.5508
+251,Phetchaburi Road,1,6,11,19,0.3919
+256,Phetchaburi Road,0,6,20,26,0.4169
+277,Victory Monument Circle,4,2,10,14,0.6802
+332,Nakhon Chai Si Road,5,1,1,4,0.5197
+363,Sukhothai Road,4,1,1,3,0.5251
+370,Sam Sen Road,4,0,2,3,0.4197
+371,Krung Kasem Road,4,0,2,3,0.4089
+395,Bamrung Mueang Road,6,0,11,15,0.4679
+411,Phra Athit Road,5,0,1,4,0.3554
+412,Phra Athit Road,5,0,1,4,0.3507
+413,Tanao Road,4,0,6,9,0.5167
+414,Saphan Phut Road,4,1,3,4,0.4566
+432,Rama IV Road,9,1,8,10,0.6234
+500,Ratchadamri Road,1,6,24,30,0.4683
+529,Borommaratchachonnani Road,1,0,0,0,0.327
+542,Sarasin Road,3,2,9,12,0.6451
+546,Phitsanulok Road,6,0,0,3,0.5457
+556,Sukhothai Road,4,3,6,9,0.4229
+569,Ratchadamnoen Nok Avenue,2,1,9,11,0.6292
+572,Borommaratchachonnani Road,2,0,0,0,0.3787
+576,Phra Sumen Road,6,1,4,10,0.2758
+595,Itsaraphap Road,1,4,12,18,0.5653
+599,Surasak Road,5,2,15,20,0.6686
+603,Si Lom Road,2,0,13,14,0.521
+604,Si Lom Road,2,0,13,14,0.6334
+619,Henri Dunant Road,6,3,8,14,0.3111
+630,Rama V Road,3,0,2,3,0.5032
+913,Worachak Road,5,0,12,13,0.3876
+915,Intharaphithak Road,0,1,15,18,0.394
+938,Ramkhamhaeng Road,0,0,15,15,0.5232
+939,Ramkhamhaeng Road,0,5,5,11,0.2369
+1028,Pradiphat Road,0,0,3,3,0.5263
+1039,Chakkraphatdiphong Road,2,1,3,4,0.3887
+1060,Krung Kasem Road,4,3,6,9,0.4286
+1063,Rama V Road,2,0,1,2,0.4662
+1070,Kamphaeng Phet 1 Road,2,1,10,11,0.5598
+1071,Phahon Yothin Road,2,0,3,6,0.3953
+1076,Ratchaphruek Road,1,0,7,7,0.4844
+1078,Charoen Nakhon Road,1,3,3,6,0.4748
+1103,Ratchaphruek Road,1,4,9,15,0.5333
+1112,Vibhavadi Rangsit Road,0,1,5,7,0.6127
+1132,Charoen Nakhon Road,1,3,3,6,0.3825
+1188,Borommaratchachonnani Road,0,0,0,0,0.3733
+1195,Charoen Nakhon Road,1,0,7,7,0.6261
+1361,Sam Sen Road,4,1,2,6,0.4838
+1362,Nakhon Chai Si Road,0,0,7,7,0.5152
+1368,Phitsanulok Road,6,0,0,3,0.6109
+1408,Thiam Ruam Mit Road,1,2,13,15,0.4754
+1589,Chakkraphatdiphong Road,3,1,2,3,0.4985
+1804,On Nut Road,1,0,0,0,0.5054
+1815,Asok-Din Daeng Road,0,1,14,19,0.2687

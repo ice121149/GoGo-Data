@@ -1,0 +1,75 @@
+10 A1 contraflow · density_smooth · weekday 5 วัน · EPS 0.05 · active ≥ 0.3
+เกณฑ์เต็ม: แน่น ≥ 0.7 · ว่าง ≤ 0.4 · ต่อเนื่อง ≥ 3 ช่องในวันนั้น · ≥ 4/5 วัน · road_class eligible
+เกณฑ์ผ่อน (ใช้ดูแนวโน้ม): แน่น ≥ 0.6 · ว่าง ≤ 0.45 · ≥ 3/5 วัน
+เกณฑ์ไม่สมดุล: บล็อก 30 นาที (เฉลี่ย 3 ช่อง) ฝั่งหนึ่งแน่นกว่า ≥ 2 เท่า (imbalance ≥ 1, ฝั่งใดฝั่งหนึ่ง ≥ 0.3) · หาจาก profile median วันธรรมดา · days_min/n_days = จำนวนวันที่บล็อกนั้นผ่านเองรายวัน → confidence high ≥ 80% · medium ≥ 60% · low < 60%
+action_level: high = เกณฑ์เต็ม+eligible (พิจารณาผันช่อง) · medium = เกณฑ์ผ่อน (ปรับไฟ/ตำรวจ) · low = ไม่สมดุลอย่างเดียว (เฝ้าดู)
+P8 = กล้อง 233 toward(in) เทียบ away(out) · P8b = 233 toward เทียบ 1063 (ตรวจซ้ำ)
+
+── sanity: ขาเข้าควรแน่นเช้า (imb_am > 0) ขาออกแน่นเย็น (imb_pm < 0) ──
+pair_id     in_cam   out_cam                road   road_class  imb_am  imb_pm  expected
+     P1   137/road  136/road      Lat Phrao Road     eligible   1.936  -0.207      True
+     P2   176/road  177/road  Phahon Yothin Road     eligible  -1.044   0.349     False
+     P3   178/road  179/road  Phahon Yothin Road     eligible   0.241   0.326     False
+     P4   224/road  225/road Ratchadaphisek Road     eligible  -0.662   0.775     False
+     P5   126/road  127/road Ratchadaphisek Road     eligible  -0.612  -0.171     False
+     P6  1132/road 1078/road Charoen Nakhon Road     eligible  -0.903  -0.176     False
+     P7    70/road 1361/road        Sam Sen Road not_eligible  -0.117  -0.991     False
+     P8 233/toward  233/away         Rama V Road     eligible   0.921  -3.745      True
+    P8b 233/toward 1063/road         Rama V Road     eligible  -0.885  -3.644     False
+
+── หน้าต่างที่ผ่านเกณฑ์ ──
+pair_id                road   road_class  criteria lane_to start   end  n_slots  days_min  days_max  n_days  med_dense  med_free  imb_mean  night_share    confidence                           action_level  recommend
+     P1      Lat Phrao Road     eligible imbalance      in 07:00 10:00       18         2         3       4      0.661     0.185     1.766         0.00           low                           low: monitor       True
+     P1      Lat Phrao Road     eligible imbalance     out 15:00 15:30        3         3         3       5      0.410     0.125    -1.620         0.00        medium                           low: monitor       True
+     P1      Lat Phrao Road     eligible imbalance     out 18:00 18:30        3         3         3       5      0.808     0.292    -1.345         0.00        medium                           low: monitor       True
+     P2  Phahon Yothin Road     eligible imbalance      in 17:30 19:00        9         2         3       5      0.731     0.244     1.478         0.00           low                           low: monitor       True
+     P2  Phahon Yothin Road     eligible imbalance     out 08:00 08:30        3         3         3       4      0.350     0.075    -1.883         0.00        medium                           low: monitor       True
+     P2  Phahon Yothin Road     eligible imbalance     out 12:30 13:00        3         2         2       5      0.333     0.053    -1.834         0.00           low                           low: monitor       True
+     P2  Phahon Yothin Road     eligible imbalance     out 19:30 20:00        3         2         2       5      0.333     0.000    -3.170         1.00           low                           low: monitor       True
+     P3  Phahon Yothin Road     eligible imbalance      in 17:30 18:00        3         2         2       5      0.383     0.106     2.106         0.00           low                           low: monitor       True
+     P3  Phahon Yothin Road     eligible imbalance     out 12:30 13:00        3         3         3       5      0.394     0.067    -2.087         0.00        medium                           low: monitor       True
+     P3  Phahon Yothin Road     eligible imbalance     out 18:30 19:00        3         2         2       5      0.303     0.100    -1.463         0.00           low                           low: monitor       True
+     P4 Ratchadaphisek Road     eligible imbalance      in 18:00 18:30        3         3         3       5      0.517     0.182     1.272         0.00        medium                           low: monitor       True
+     P4 Ratchadaphisek Road     eligible imbalance      in 19:00 19:30        3         2         2       5      0.383     0.061     2.117         0.73           low                           low: monitor       True
+     P4 Ratchadaphisek Road     eligible imbalance     out 06:30 07:00        3         3         3       4      0.417     0.133    -1.374         0.00        medium                           low: monitor       True
+     P5 Ratchadaphisek Road     eligible imbalance      in 09:00 09:30        3         3         3       5      0.429     0.133     1.384         0.00        medium                           low: monitor       True
+     P5 Ratchadaphisek Road     eligible imbalance      in 10:00 10:30        3         3         3       5      0.349     0.133     1.224         0.00        medium                           low: monitor       True
+     P5 Ratchadaphisek Road     eligible imbalance      in 14:00 15:30        9         3         3       5      0.487     0.133     1.713         0.00        medium                           low: monitor       True
+     P5 Ratchadaphisek Road     eligible imbalance      in 16:00 17:00        6         2         3       5      0.405     0.133     1.396         0.00           low                           low: monitor       True
+     P5 Ratchadaphisek Road     eligible imbalance     out 17:00 18:00        6         2         3       5      0.367     0.127    -1.491         0.00           low                           low: monitor       True
+     P6 Charoen Nakhon Road     eligible   relaxed     out 12:30 13:00        3         3         3       5      0.635     0.312    -0.933         0.00 low (relaxed) medium: signal timing / traffic police       True
+     P6 Charoen Nakhon Road     eligible   relaxed     out 14:30 15:30        6         3         5       5      0.800     0.386    -0.966         0.00 low (relaxed) medium: signal timing / traffic police       True
+     P6 Charoen Nakhon Road     eligible imbalance     out 07:30 08:30        6         2         2       4      0.451     0.165    -1.228         0.00           low                           low: monitor       True
+     P6 Charoen Nakhon Road     eligible imbalance     out 13:00 14:00        6         3         4       5      0.644     0.262    -1.211         0.00        medium                           low: monitor       True
+     P6 Charoen Nakhon Road     eligible imbalance     out 14:30 15:00        3         4         4       5      0.823     0.367    -1.068         0.00          high                           low: monitor       True
+     P7        Sam Sen Road not_eligible imbalance     out 11:30 12:00        3         2         2       5      0.535     0.238    -1.044         0.00           low                           low: monitor      False
+     P7        Sam Sen Road not_eligible imbalance     out 16:00 16:30        3         3         3       5      0.474     0.190    -1.382         0.00        medium                           low: monitor      False
+     P7        Sam Sen Road not_eligible imbalance     out 18:00 18:30        3         2         2       5      0.404     0.143    -1.218         0.00           low                           low: monitor      False
+     P8         Rama V Road     eligible   relaxed     out 15:40 16:10        3         3         3       5      0.909     0.000    -4.228         0.00 low (relaxed) medium: signal timing / traffic police       True
+     P8         Rama V Road     eligible imbalance      in 06:30 07:30        6         3         3       4      0.500     0.117     2.411         0.00        medium                           low: monitor       True
+     P8         Rama V Road     eligible imbalance     out 07:30 08:00        3         3         3       4      0.818     0.264    -1.500         0.00        medium                           low: monitor       True
+     P8         Rama V Road     eligible imbalance     out 15:30 16:30        6         2         3       5      0.636     0.000    -3.959         0.00           low                           low: monitor       True
+     P8         Rama V Road     eligible imbalance     out 17:30 18:00        3         2         2       5      0.394     0.000    -3.414         0.00           low                           low: monitor       True
+    P8b         Rama V Road     eligible   relaxed     out 15:50 16:20        3         3         3       5      0.922     0.000    -4.273         0.00 low (relaxed) medium: signal timing / traffic police       True
+    P8b         Rama V Road     eligible imbalance     out 07:30 09:00        9         1         2       4      0.593     0.204    -1.445         0.00           low                           low: monitor       True
+    P8b         Rama V Road     eligible imbalance     out 15:30 18:00       15         2         4       5      0.584     0.000    -3.642         0.00           low                           low: monitor       True
+
+── กล้อง 2 ทิศอื่น (ไม่รู้ in/out · เกณฑ์เต็มยกเว้น eligible) ──
+ camera_id                       road   road_class  imb_am  imb_pm  n_windows_full                  windows  n_windows_imbalance                                                                                                                                                                    windows_imbalance
+        11           Ratchawithi Road not_eligible  -1.147  -0.548               1   away 08:50-09:30 (4/5)                    3                                                                                                               away 06:00-07:00 (2/5); away 08:00-09:30 (3/5); away 11:00-11:30 (2/5)
+        32        Intharaphithak Road not_eligible   2.111   1.311               0                                             7 toward 06:00-07:00 (2/5); toward 08:00-09:30 (3/5); toward 10:00-12:00 (2/5); toward 14:00-14:30 (2/5); toward 15:00-15:30 (4/5); toward 16:30-17:00 (3/5); toward 17:30-18:00 (2/5)
+        82          Ratchaprarop Road     eligible  -0.527   3.291               1 toward 16:40-18:00 (4/5)                    4                                                                                   toward 11:30-12:00 (2/5); toward 12:30-19:30 (2/5); away 06:00-07:00 (2/5); away 09:00-09:30 (4/5)
+       135        Ratchadaphisek Road not_eligible   0.093  -0.673               0                                             3                                                                                                           toward 06:30-07:00 (2/5); toward 10:00-10:30 (2/5); away 17:00-19:00 (2/5)
+       158        Charoen Nakhon Road not_eligible   2.133  -0.784               0                                             4                                                                                   toward 06:00-11:30 (2/5); toward 16:00-16:30 (2/5); away 17:30-18:30 (2/5); away 19:30-20:00 (3/5)
+       194           Sathon Nuea Road not_eligible  -0.315   1.136               0                                             2                                                                                                                                     toward 18:00-19:30 (3/5); away 08:00-08:30 (2/5)
+       230                Rama V Road not_eligible   0.991  -2.326               1   away 17:10-17:40 (4/5)                    4                                                                                 toward 06:00-07:00 (2/5); toward 07:30-08:00 (1/5); toward 08:30-09:30 (2/5); away 16:00-18:30 (2/5)
+       250           Phetchaburi Road not_eligible  -0.349   0.227               0                                             5                                                       toward 10:30-11:00 (4/5); toward 12:00-13:30 (2/5); toward 14:00-15:00 (4/5); toward 16:00-17:00 (2/5); away 20:30-21:00 (4/5)
+       256           Phetchaburi Road     eligible   0.930   1.209               0                                             5                                                     toward 06:30-07:00 (3/5); toward 08:00-08:30 (3/5); toward 10:30-11:30 (2/5); toward 12:00-13:00 (2/5); toward 16:30-18:00 (3/5)
+       529 Borommaratchachonnani Road not_eligible  -1.516  -1.449               0                                             7               away 07:30-08:00 (1/5); away 09:00-09:30 (2/5); away 10:00-10:30 (2/5); away 12:00-13:30 (2/5); away 14:00-15:00 (2/5); away 16:30-17:00 (2/5); away 17:30-18:00 (4/5)
+       572 Borommaratchachonnani Road not_eligible  -0.108   0.708               0                                             3                                                                                                             toward 14:00-14:30 (1/5); away 12:30-13:00 (3/5); away 13:30-14:00 (3/5)
+       939          Ramkhamhaeng Road not_eligible   1.301   3.519               0                                             3                                                                                                           toward 16:30-17:00 (1/5); toward 18:00-18:30 (3/5); away 06:00-06:30 (2/5)
+      1188 Borommaratchachonnani Road not_eligible   0.440   0.637               0                                             3                                                                                                           toward 12:30-13:00 (2/5); toward 15:30-16:00 (2/5); away 15:00-15:30 (3/5)
+
+ข้อจำกัด: validation k dense 0.64 → ฝั่งแน่นถูกนับขาด ความต่างที่เห็นเป็นค่าต่ำสุด (conservative)
+          ช่องหลัง ~18:30 เป็นกลางคืน (k 0.37) ทั้งสองฝั่ง — ดูคอลัมน์ night_share
+          ภาพนิ่งบอกความเร็วไม่ได้ → 'ความหนาแน่น' ไม่ใช่ 'รถติด' · เรียกผลว่า 'จุดที่ควรพิจารณา'

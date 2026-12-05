@@ -1,0 +1,10 @@
+variable,H,p
+n_school,0.391,0.9421
+n_office,2.228,0.5265
+n_mall,2.3271,0.5073
+n_retail,6.6375,0.0844
+n_transit,0.6822,0.8774
+n_hospital,2.6042,0.4567
+n_market,2.1665,0.5386
+moto_share,7.0524,0.0702
+mean_density,41.5286,0.0

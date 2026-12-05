@@ -42,6 +42,7 @@ step1/
     ├── 06_density/             ← จาก 06_count_density.py (อ่าน 01, 02, 04, 05)
     │   ├── traffic_10min.parquet, traffic_10min.csv
     │   └── summary.txt
+    ├── 10_a1/ 11_a2/ 12_a3/ 13_a4_a5/  ← ผลวิเคราะห์ A1–A5 (อ่าน 07_fact/fact_traffic.parquet อย่างเดียว)
     └── _to_delete/             ← ไฟล์ตรวจสอบชั่วคราว ลบได้
 ```
 
@@ -297,6 +298,19 @@ python3 step1/06_count_density.py --conf 0.3   # ลองเกณฑ์อื�
 | `density_smooth` | rolling median แบบ centered ภายในวัน 3 ช่อง (`junction` 6 ช่อง) |
 
 **ผลรอบล่าสุด (5 ธ.ค.):** รถอยู่ใน ROI 297,098 / 418,862 กรอบ (70.9%) · static ตัด 3,396 (1.1%; มากสุดกล้อง 112 = 25%) · NaN 5.1% (27/08 = 20%) · ตัดกล้อง 301 (ไม่มี ROI) และช่อง 21:00 (มีภาพครึ่งเดียว) · เกณฑ์ IoU 0.8 / สาย ≥ 7 / PCU / window เป็นค่าเริ่มต้น ยังไม่ validate
+
+### `10_a1_contraflow.py` … `13_a4_a5.py` — วิเคราะห์ A1–A5
+
+ทุก script อ่านแค่ `output/07_fact/fact_traffic.parquet` · รันด้วย `PYTHONIOENCODING=utf-8 python step1/<script>.py` · ผลอยู่ใน `output/<ชื่อ>/` (csv + png + `summary.txt`)
+
+| script | ทำอะไร | ไฟล์หลัก |
+| --- | --- | --- |
+| `10_a1_contraflow.py` | ขาเข้าเทียบขาออก P1–P8 (P8 = 233 toward/away, P8b = 233 vs 1063) · 3 เกณฑ์: เต็ม (≥ 0.7 / ≤ 0.4 / ≥ 3 ช่อง / ≥ 4/5 วัน / eligible), ผ่อน (0.6 / 0.45 / 3/5 วัน), ไม่สมดุล 2 เท่า (บล็อก 30 นาทีจาก profile median, ความมั่นใจ = สัดส่วนวันที่เกิดซ้ำ) → `action_level` high = พิจารณาผันช่อง / medium = ปรับไฟ-ตำรวจ / low = เฝ้าดู | `a1_windows.csv`, `a1_sanity.csv`, `a1_pairs_lines.png`, `a1_imbalance_heatmap.png` |
+| `11_a2_rain.py` | ฝน = `bma_rain_level ≠ dry` · baseline = median ช่องแห้งสะอาด (ไม่มีฝน 3 ชม.) ต่อ cam×region×hour×day_type · Δ, Wilcoxon, dose-response, OLS fixed effect (SE cluster กล้อง), จัดอันดับ (ฝน ≥ 3 ชม.), lag −1…+3 ชม., Traffy น้ำท่วม · ทำ 4 แบบ: raw / k-adjusted (k จาก 09) / กลางวันอย่างเดียว / Open-Meteo | `a2_delta_by_camera.csv`, `a2_tests.csv`, `a2_lag.csv`, `a2_*.png` |
+| `12_a3_cluster.py` | K-means (k 3–6, silhouette) บน profile รายชั่วโมง 06–20 วันธรรมดา normalize max = 1 · อธิบายด้วย POI + Kruskal-Wallis | `a3_clusters.csv` (`area_cluster` ต่อกล้อง), `a3_profiles.png`, `a3_map.png` |
+| `13_a4_a5.py` | A4: Δ วันธรรมดา − วันหยุด ใน `school_window` (เฉพาะช่องแห้ง) vs `n_school` · A5: density peak วันธรรมดา vs Traffy 500 ม. · Spearman + bootstrap CI | `a4_spearman.csv`, `a5_spearman.csv`, `a4_scatter.png`, `a5_scatter.png` |
+
+---
 
 ## วิธีรัน YOLO บน Mac
 

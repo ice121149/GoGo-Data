@@ -1,0 +1,35 @@
+﻿pair_id,road,road_class,criteria,lane_to,start,end,n_slots,days_min,days_max,n_days,med_dense,med_free,imb_mean,night_share,confidence,action_level,recommend
+P1,Lat Phrao Road,eligible,imbalance,in,07:00,10:00,18,2,3,4,0.661,0.185,1.766,0.0,low,low: monitor,True
+P1,Lat Phrao Road,eligible,imbalance,out,15:00,15:30,3,3,3,5,0.41,0.125,-1.62,0.0,medium,low: monitor,True
+P1,Lat Phrao Road,eligible,imbalance,out,18:00,18:30,3,3,3,5,0.808,0.292,-1.345,0.0,medium,low: monitor,True
+P2,Phahon Yothin Road,eligible,imbalance,in,17:30,19:00,9,2,3,5,0.731,0.244,1.478,0.0,low,low: monitor,True
+P2,Phahon Yothin Road,eligible,imbalance,out,08:00,08:30,3,3,3,4,0.35,0.075,-1.883,0.0,medium,low: monitor,True
+P2,Phahon Yothin Road,eligible,imbalance,out,12:30,13:00,3,2,2,5,0.333,0.053,-1.834,0.0,low,low: monitor,True
+P2,Phahon Yothin Road,eligible,imbalance,out,19:30,20:00,3,2,2,5,0.333,0.0,-3.17,1.0,low,low: monitor,True
+P3,Phahon Yothin Road,eligible,imbalance,in,17:30,18:00,3,2,2,5,0.383,0.106,2.106,0.0,low,low: monitor,True
+P3,Phahon Yothin Road,eligible,imbalance,out,12:30,13:00,3,3,3,5,0.394,0.067,-2.087,0.0,medium,low: monitor,True
+P3,Phahon Yothin Road,eligible,imbalance,out,18:30,19:00,3,2,2,5,0.303,0.1,-1.463,0.0,low,low: monitor,True
+P4,Ratchadaphisek Road,eligible,imbalance,in,18:00,18:30,3,3,3,5,0.517,0.182,1.272,0.0,medium,low: monitor,True
+P4,Ratchadaphisek Road,eligible,imbalance,in,19:00,19:30,3,2,2,5,0.383,0.061,2.117,0.73,low,low: monitor,True
+P4,Ratchadaphisek Road,eligible,imbalance,out,06:30,07:00,3,3,3,4,0.417,0.133,-1.374,0.0,medium,low: monitor,True
+P5,Ratchadaphisek Road,eligible,imbalance,in,09:00,09:30,3,3,3,5,0.429,0.133,1.384,0.0,medium,low: monitor,True
+P5,Ratchadaphisek Road,eligible,imbalance,in,10:00,10:30,3,3,3,5,0.349,0.133,1.224,0.0,medium,low: monitor,True
+P5,Ratchadaphisek Road,eligible,imbalance,in,14:00,15:30,9,3,3,5,0.487,0.133,1.713,0.0,medium,low: monitor,True
+P5,Ratchadaphisek Road,eligible,imbalance,in,16:00,17:00,6,2,3,5,0.405,0.133,1.396,0.0,low,low: monitor,True
+P5,Ratchadaphisek Road,eligible,imbalance,out,17:00,18:00,6,2,3,5,0.367,0.127,-1.491,0.0,low,low: monitor,True
+P6,Charoen Nakhon Road,eligible,relaxed,out,12:30,13:00,3,3,3,5,0.635,0.312,-0.933,0.0,low (relaxed),medium: signal timing / traffic police,True
+P6,Charoen Nakhon Road,eligible,relaxed,out,14:30,15:30,6,3,5,5,0.8,0.386,-0.966,0.0,low (relaxed),medium: signal timing / traffic police,True
+P6,Charoen Nakhon Road,eligible,imbalance,out,07:30,08:30,6,2,2,4,0.451,0.165,-1.228,0.0,low,low: monitor,True
+P6,Charoen Nakhon Road,eligible,imbalance,out,13:00,14:00,6,3,4,5,0.644,0.262,-1.211,0.0,medium,low: monitor,True
+P6,Charoen Nakhon Road,eligible,imbalance,out,14:30,15:00,3,4,4,5,0.823,0.367,-1.068,0.0,high,low: monitor,True
+P7,Sam Sen Road,not_eligible,imbalance,out,11:30,12:00,3,2,2,5,0.535,0.238,-1.044,0.0,low,low: monitor,False
+P7,Sam Sen Road,not_eligible,imbalance,out,16:00,16:30,3,3,3,5,0.474,0.19,-1.382,0.0,medium,low: monitor,False
+P7,Sam Sen Road,not_eligible,imbalance,out,18:00,18:30,3,2,2,5,0.404,0.143,-1.218,0.0,low,low: monitor,False
+P8,Rama V Road,eligible,relaxed,out,15:40,16:10,3,3,3,5,0.909,0.0,-4.228,0.0,low (relaxed),medium: signal timing / traffic police,True
+P8,Rama V Road,eligible,imbalance,in,06:30,07:30,6,3,3,4,0.5,0.117,2.411,0.0,medium,low: monitor,True
+P8,Rama V Road,eligible,imbalance,out,07:30,08:00,3,3,3,4,0.818,0.264,-1.5,0.0,medium,low: monitor,True
+P8,Rama V Road,eligible,imbalance,out,15:30,16:30,6,2,3,5,0.636,0.0,-3.959,0.0,low,low: monitor,True
+P8,Rama V Road,eligible,imbalance,out,17:30,18:00,3,2,2,5,0.394,0.0,-3.414,0.0,low,low: monitor,True
+P8b,Rama V Road,eligible,relaxed,out,15:50,16:20,3,3,3,5,0.922,0.0,-4.273,0.0,low (relaxed),medium: signal timing / traffic police,True
+P8b,Rama V Road,eligible,imbalance,out,07:30,09:00,9,1,2,4,0.593,0.204,-1.445,0.0,low,low: monitor,True
+P8b,Rama V Road,eligible,imbalance,out,15:30,18:00,15,2,4,5,0.584,0.0,-3.642,0.0,low,low: monitor,True

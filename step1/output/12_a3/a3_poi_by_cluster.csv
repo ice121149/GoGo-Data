@@ -1,0 +1,5 @@
+area_cluster,n_cameras,n_school,n_office,n_mall,n_retail,n_transit,n_hospital,n_market,moto_share,mean_density
+AM-peak,17,1.765,7.0,0.529,17.529,0.529,0.176,1.471,0.103,0.4
+PM-build,28,2.143,12.107,1.821,9.571,0.5,0.393,0.821,0.079,0.411
+PM-sharp,12,2.583,6.5,0.667,1.167,0.417,0.167,0.917,0.099,0.31
+midday-plateau,42,2.071,11.786,1.048,5.857,0.381,0.5,1.405,0.168,0.519

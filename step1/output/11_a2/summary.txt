@@ -1,0 +1,48 @@
+11 A2 rain · ฝนหลัก = bma_rain_level ≠ dry (สถานีใกล้สุด, รายชั่วโมง) · baseline = ช่องแห้งสะอาด (ไม่มีฝน 3 ชม. ก่อนหน้า) median ต่อ cam×region×hour×day_type (≥ 3 ช่อง)
+ช่องที่มีฝน BMA 7,036 ช่อง · 110 cam×region · วัน ['2026-08-25', '2026-08-28', '2026-08-29', '2026-08-30', '2026-08-31']
+ช่องฝนที่หา baseline ได้: raw 3,435 · day-only 1,916
+
+── 1) Δ ตอนฝนตก (เฉลี่ยต่อ cam×region แล้วทดสอบ Wilcoxon signed-rank ว่า ≠ 0) ──
+  raw         n=110 │ mean Δ -0.009 [-0.026,+0.010] │ median -0.018 │ Δ>0 45% │ p=0.22
+  k_adjusted  n=110 │ mean Δ +0.021 [-0.014,+0.056] │ median +0.005 │ Δ>0 51% │ p=0.38
+  day_only    n=110 │ mean Δ +0.023 [-0.001,+0.050] │ median +0.029 │ Δ>0 56% │ p=0.11
+  open_meteo  n=113 │ mean Δ +0.039 [+0.025,+0.053] │ median +0.044 │ Δ>0 69% │ p=8.6e-07
+
+── 2) dose-response (light vs moderate_heavy · paired ต่อ cam×region) ──
+  raw         n=105 │ light -0.010 │ mod-heavy -0.019 │ diff -0.008 p=0.4
+  k_adjusted  n=105 │ light +0.010 │ mod-heavy +0.030 │ diff +0.019 p=0.9
+  day_only    n=105 │ light +0.024 │ mod-heavy -0.019 │ diff -0.043 p=0.027
+
+── 3) OLS density ~ C(bma_rain_level) + C(cam_region) + C(hour) + C(day_type) + C(light) · SE cluster ตามกล้อง ──
+  raw         light           β -0.034 [-0.048,-0.021] p=8.9e-07
+  raw         moderate_heavy  β -0.048 [-0.068,-0.027] p=4.2e-06
+  k_adjusted  light           β -0.022 [-0.049,+0.005] p=0.11
+  k_adjusted  moderate_heavy  β -0.024 [-0.062,+0.013] p=0.2
+  day_only    light           β -0.011 [-0.030,+0.009] p=0.3
+  day_only    moderate_heavy  β -0.041 [-0.063,-0.019] p=0.00024
+
+── 4) 10 จุดที่ Δ สูงสุด (ต้องมีฝน ≥ 18 ช่อง = 3 ชม. · 101 จุดเข้าเกณฑ์) ──
+                                     road  n_rain  delta_raw  delta_adj  delta_day  same_sign_all  traffy_flood_500m
+cam_region                                                                                                          
+230/toward                    Rama V Road    24.0      0.233      0.467      0.266           True                  0
+529/toward     Borommaratchachonnani Road    36.0      0.190      0.385      0.210           True                  0
+256/away                 Phetchaburi Road    31.0      0.165      0.300      0.465           True                  0
+230/away                      Rama V Road    24.0      0.164      0.348      0.202           True                  0
+170/road               Phahon Yothin Road    28.0      0.158      0.334      0.280           True                  5
+1362/junction         Nakhon Chai Si Road    24.0      0.157      0.312      0.202           True                  0
+576/road                  Phra Sumen Road    30.0      0.145      0.283      0.247           True                  2
+186/road              Ratchadaphisek Road    56.0      0.143      0.312      0.202           True                  0
+1063/road                     Rama V Road    24.0      0.132      0.270      0.183           True                  0
+414/road                 Saphan Phut Road    20.0      0.129      0.276      0.127           True                  0
+
+── 5) Traffy น้ำท่วม 500 ม.: มี (33 จุด) Δ -0.022 vs ไม่มี (68 จุด) Δ -0.003 · Mann-Whitney p=0.36
+
+── 6) lag: 230 เหตุการณ์ฝนหยุด (สถานี×เวลา) · Δ เฉลี่ยรายชั่วโมงนับจากฝนหยุด ──
+  -1h -0.030 · +0h -0.018 · +1h -0.049 · +2h -0.005 · +3h -0.013
+  Δ กลับมาไม่ต่างจาก 0 (CI ครอบ 0) ครั้งแรกที่ +0.17 ชม.
+
+── ข้อจำกัด ──
+• ฝนตกเฉพาะ 25, 28–31 ส.ค. และตกเกือบทุกกล้องวันที่ 29–30 (วันหยุด) → baseline วันหยุดมาจากช่องแห้งของ 2 วันนี้เท่านั้น
+• YOLO ตอนฝน k 0.54 เทียบแห้ง 0.59 (กลางวัน) → raw Δ อาจต่ำกว่าจริง ~9% · k_adjusted ชดเชยแล้ว · ถ้าทุกแบบทิศเดียวกันถือว่าผลเชื่อได้
+• density จากภาพนิ่ง = ความหนาแน่น ไม่ใช่ความเร็ว · ฝนอาจทำให้รถน้อยลง (คนไม่ออกจากบ้าน) หรือแน่นขึ้น (วิ่งช้า) ปนกันได้
+• Open-Meteo บอกฝน ~66% ของช่อง (เกินจริง) → ใช้เป็น robustness เท่านั้น

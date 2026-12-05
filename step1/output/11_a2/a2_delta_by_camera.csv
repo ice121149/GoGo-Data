@@ -1,0 +1,114 @@
+﻿cam_region,camera_id,road,lat,lon,traffy_flood_500m,traffy_flood_day,n_rain,delta_raw,delta_adj,delta_day,rankable,rank,same_sign_all
+230/toward,230,Rama V Road,13.7879,100.527,0,0,24.0,0.2326,0.4674,0.2662,True,1.0,True
+529/toward,529,Borommaratchachonnani Road,13.7846,100.3946,0,0,36.0,0.1905,0.3851,0.2095,True,2.0,True
+256/away,256,Phetchaburi Road,13.7495,100.544,0,0,31.0,0.1653,0.3002,0.465,True,3.0,True
+230/away,230,Rama V Road,13.7879,100.527,0,0,24.0,0.1637,0.3478,0.2024,True,4.0,True
+170/road,170,Phahon Yothin Road,13.784,100.5461,5,0,28.0,0.1582,0.334,0.2798,True,5.0,True
+1362/junction,1362,Nakhon Chai Si Road,13.7762,100.5284,0,0,24.0,0.1569,0.3124,0.2024,True,6.0,True
+576/road,576,Phra Sumen Road,13.7622,100.4983,2,0,30.0,0.1455,0.2828,0.2475,True,7.0,True
+186/road,186,Ratchadaphisek Road,13.6983,100.5404,0,0,56.0,0.1429,0.3124,0.2017,True,8.0,True
+1063/road,1063,Rama V Road,13.7696,100.517,0,0,24.0,0.1324,0.2701,0.183,True,9.0,True
+414/road,414,Saphan Phut Road,13.7402,100.4979,0,0,20.0,0.1286,0.2764,0.127,True,10.0,True
+136/road,136,Lat Phrao Road,13.8095,100.5676,1,0,32.0,0.125,0.38,0.1183,True,11.0,True
+939/toward,939,Ramkhamhaeng Road,13.7606,100.6247,0,0,19.0,0.1128,0.2293,0.4107,True,12.0,True
+224/road,224,Ratchadaphisek Road,13.8152,100.5755,0,0,33.0,0.103,0.2724,0.1357,True,13.0,True
+1815/junction,1815,Asok-Din Daeng Road,13.756,100.5648,4,0,34.0,0.1005,0.1804,0.2625,True,14.0,True
+619/junction,619,Henri Dunant Road,13.731,100.5336,2,0,31.0,0.0938,0.2286,0.1195,True,15.0,True
+194/away,194,Sathon Nuea Road,13.7237,100.536,1,0,31.0,0.0899,0.168,0.2311,True,16.0,True
+542/junction,542,Sarasin Road,13.7343,100.5422,0,0,31.0,0.0766,0.2082,0.1259,True,17.0,True
+572/toward,572,Borommaratchachonnani Road,13.7858,100.4618,0,0,41.0,0.0733,0.1676,0.0621,True,18.0,True
+135/away,135,Ratchadaphisek Road,13.8239,100.5732,0,0,33.0,0.0712,0.2035,0.1346,True,19.0,True
+228/road,228,Luang Road,13.7471,100.5094,0,0,37.0,0.0705,0.1861,0.0997,True,20.0,True
+1589/junction,1589,Chakkraphatdiphong Road,13.752,100.5089,0,0,32.0,0.0694,0.168,0.1564,True,21.0,True
+395/junction,395,Bamrung Mueang Road,13.7517,100.5017,0,0,19.0,0.0674,0.1673,0.0618,True,22.0,True
+1071/junction,1071,Phahon Yothin Road,13.7979,100.5512,1,0,29.0,0.064,0.1891,0.0561,True,23.0,True
+233/toward,233,Rama V Road,13.7697,100.517,0,0,24.0,0.0625,0.1157,0.0833,True,24.0,True
+529/away,529,Borommaratchachonnani Road,13.7846,100.3946,0,0,36.0,0.0586,0.1314,0.1074,True,25.0,True
+363/junction,363,Sukhothai Road,13.7765,100.5207,1,0,24.0,0.0547,0.1525,0.0729,True,26.0,True
+126/road,126,Ratchadaphisek Road,13.81,100.5753,0,0,33.0,0.0519,0.1139,0.0952,True,27.0,True
+938/junction,938,Ramkhamhaeng Road,13.7476,100.6059,0,0,26.0,0.047,0.16,0.0863,True,28.0,True
+32/away,32,Intharaphithak Road,13.7273,100.4871,0,0,40.0,0.0464,0.1356,0.0275,True,29.0,True
+1028/junction,1028,Pradiphat Road,13.7934,100.53,0,0,42.0,0.039,0.1285,0.0053,True,30.0,True
+70/road,70,Sam Sen Road,13.7686,100.5028,3,0,35.0,0.0381,0.0908,0.0643,True,31.0,True
+32/toward,32,Intharaphithak Road,13.7273,100.4871,0,0,40.0,0.0338,0.1233,0.0135,True,32.0,True
+158/toward,158,Charoen Nakhon Road,13.7098,100.4966,0,0,42.0,0.0314,0.0974,0.0411,True,33.0,True
+137/road,137,Lat Phrao Road,13.8094,100.5675,1,0,33.0,0.0303,0.1102,0.1071,True,34.0,True
+127/road,127,Ratchadaphisek Road,13.81,100.5751,0,0,33.0,0.0303,0.0862,0.0718,True,35.0,True
+599/junction,599,Surasak Road,13.7231,100.5193,3,0,44.0,0.0274,0.147,0.0562,True,36.0,True
+225/road,225,Ratchadaphisek Road,13.8152,100.5753,0,0,33.0,0.0234,0.0494,0.1224,True,37.0,True
+233/away,233,Rama V Road,13.7697,100.517,0,0,24.0,0.0227,0.054,0.0303,True,38.0,True
+939/away,939,Ramkhamhaeng Road,13.7606,100.6247,0,0,19.0,0.0211,0.039,0.05,True,39.0,True
+1039/road,1039,Chakkraphatdiphong Road,13.7548,100.5095,0,0,33.0,0.0198,0.0566,0.0479,True,40.0,True
+123/road,123,Lat Phrao Road,13.8054,100.575,0,0,33.0,0.0178,0.1166,-0.063,True,41.0,False
+177/road,177,Kamphaeng Phet 1 Road,13.8016,100.553,0,0,29.0,0.0172,0.0072,0.15,True,42.0,True
+158/away,158,Charoen Nakhon Road,13.7098,100.4966,0,0,42.0,0.0098,0.053,0.0451,True,43.0,True
+250/toward,250,Phetchaburi Road,13.7485,100.566,1,0,24.0,0.0093,0.0398,0.2222,True,44.0,True
+82/away,82,Ratchaprarop Road,13.7535,100.5418,1,0,34.0,0.0,0.0145,0.0,True,45.0,True
+135/toward,135,Ratchadaphisek Road,13.8239,100.5732,0,0,33.0,-0.0014,0.0236,-0.007,True,46.0,False
+572/away,572,Borommaratchachonnani Road,13.7858,100.4618,0,0,41.0,-0.0067,0.027,-0.0086,True,47.0,False
+68/road,68,Worachak Road,13.7493,100.5075,0,0,33.0,-0.0145,-0.0243,0.0994,True,48.0,False
+11/away,11,Ratchawithi Road,13.7636,100.5411,0,0,28.0,-0.0159,0.0159,0.0895,True,49.0,False
+18/junction,18,Pradiphat Road,13.7934,100.53,0,0,42.0,-0.0161,0.0034,-0.0035,True,50.0,False
+1076/road,1076,Ratchaphruek Road,13.7184,100.4838,0,0,38.0,-0.0175,-0.008,0.0521,True,51.0,False
+1368/junction,1368,Phitsanulok Road,13.7632,100.5135,3,0,33.0,-0.0193,0.0251,-0.044,True,52.0,False
+82/toward,82,Ratchaprarop Road,13.7535,100.5418,1,0,34.0,-0.0202,-0.0004,0.0477,True,53.0,False
+1103/road,1103,Ratchaphruek Road,13.7156,100.4791,2,0,47.0,-0.022,0.0201,-0.0223,True,54.0,False
+176/road,176,Phahon Yothin Road,13.8016,100.5533,0,0,29.0,-0.0327,0.0218,-0.1955,True,55.0,False
+179/road,179,Phahon Yothin Road,13.7694,100.5407,0,0,27.0,-0.0337,-0.0487,0.0038,True,56.0,False
+569/junction,569,Ratchadamnoen Nok Avenue,13.76,100.5076,1,0,33.0,-0.0342,-0.0551,0.1028,True,57.0,False
+169/road,169,Wong Sawang Road,13.8186,100.5178,0,0,23.0,-0.037,-0.0722,-0.1048,True,58.0,True
+1188/toward,1188,Borommaratchachonnani Road,13.7829,100.4093,0,0,36.0,-0.0395,-0.0572,-0.0615,True,59.0,True
+1070/road,1070,Kamphaeng Phet 1 Road,13.8085,100.557,0,0,33.0,-0.04,-0.0359,0.1415,True,60.0,False
+1188/away,1188,Borommaratchachonnani Road,13.7829,100.4093,0,0,36.0,-0.0426,-0.0392,-0.1733,True,61.0,True
+1112/road,1112,Vibhavadi Rangsit Road,13.7892,100.5617,1,0,28.0,-0.0438,-0.0109,-0.0672,True,62.0,True
+256/toward,256,Phetchaburi Road,13.7495,100.544,0,0,31.0,-0.0471,-0.0518,0.084,True,63.0,False
+1361/road,1361,Sam Sen Road,13.7685,100.5026,3,0,35.0,-0.0496,-0.0746,-0.0342,True,64.0,True
+604/junction,604,Si Lom Road,13.7263,100.5278,0,0,31.0,-0.0514,-0.056,0.024,True,65.0,False
+36/junction,36,Ratchaphruek Road,13.715,100.4778,2,0,47.0,-0.0519,-0.0288,-0.0413,True,66.0,True
+139/road,139,Phahon Yothin Road,13.8182,100.563,0,0,44.0,-0.0587,-0.1227,0.0278,True,67.0,False
+913/junction,913,Worachak Road,13.7456,100.5057,0,0,37.0,-0.0616,-0.0376,-0.1122,True,68.0,True
+432/road,432,Rama IV Road,13.7326,100.529,1,0,31.0,-0.0634,-0.0606,-0.1039,True,69.0,True
+251/road,251,Phetchaburi Road,13.7498,100.5515,2,0,34.0,-0.0639,-0.0767,-0.0496,True,70.0,True
+178/road,178,Phahon Yothin Road,13.7694,100.5409,0,0,28.0,-0.0643,-0.0988,-0.0667,True,71.0,True
+546/junction,546,Phitsanulok Road,13.7632,100.5134,3,0,33.0,-0.0695,-0.0662,-0.0836,True,72.0,True
+1132/road,1132,Charoen Nakhon Road,13.724,100.5092,0,0,36.0,-0.0704,-0.1167,-0.0275,True,73.0,True
+211/road,211,Ratchadaphisek Road,13.7617,100.5667,0,0,33.0,-0.0716,-0.1678,0.0742,True,74.0,False
+1078/road,1078,Charoen Nakhon Road,13.7239,100.509,0,0,36.0,-0.0725,-0.1073,-0.0088,True,75.0,True
+411/junction,411,Phra Athit Road,13.7632,100.4949,1,0,30.0,-0.0767,-0.1238,-0.0667,True,76.0,True
+500/junction,500,Ratchadamri Road,13.75,100.541,0,0,29.0,-0.0788,-0.118,-0.0937,True,77.0,True
+1195/road,1195,Charoen Nakhon Road,13.7032,100.4887,0,0,27.0,-0.0792,-0.1009,-0.0015,True,78.0,True
+124/junction,124,Lat Phrao Road,13.8056,100.5748,0,0,33.0,-0.0812,-0.1469,0.0893,True,79.0,False
+188/road,188,Rama III Road,13.7031,100.5459,0,0,56.0,-0.0855,-0.0924,-0.0849,True,80.0,True
+141/road,141,Vibhavadi Rangsit Road,13.8182,100.5584,1,0,43.0,-0.0862,-0.1479,0.0588,True,81.0,False
+370/junction,370,Sam Sen Road,13.7696,100.5037,1,0,35.0,-0.0878,-0.112,-0.1173,True,82.0,True
+196/road,196,Naradhiwas Rajanagarindra Road,13.7098,100.5365,0,0,39.0,-0.0897,-0.1121,-0.0263,True,83.0,True
+125/road,125,Ratchadaphisek Road,13.8055,100.5751,0,0,33.0,-0.0956,-0.1675,-0.0512,True,84.0,True
+371/junction,371,Krung Kasem Road,13.7695,100.5038,1,0,35.0,-0.0969,-0.1367,-0.165,True,85.0,True
+332/junction,332,Nakhon Chai Si Road,13.7795,100.5223,2,0,24.0,-0.1007,-0.1481,-0.1019,True,86.0,True
+1804/road,1804,On Nut Road,13.7102,100.6296,0,0,28.0,-0.101,-0.1213,-0.1222,True,87.0,True
+630/road,630,Rama V Road,13.7833,100.5244,1,0,24.0,-0.1016,-0.1213,-0.119,True,88.0,True
+412/road,412,Phra Athit Road,13.7632,100.4949,1,0,30.0,-0.1028,-0.1607,-0.0972,True,89.0,True
+75/road,75,Ratchadaphisek Road,13.7006,100.5413,0,0,55.0,-0.1102,-0.1395,-0.1552,True,90.0,True
+88/road,88,Chan Road,13.7059,100.5287,0,0,39.0,-0.1184,-0.2116,-0.0905,True,91.0,True
+277/junction,277,Victory Monument Circle,13.7643,100.5387,0,0,28.0,-0.1209,-0.2207,-0.0643,True,92.0,True
+556/junction,556,Sukhothai Road,13.7812,100.5099,0,0,33.0,-0.1212,-0.2008,-0.1737,True,93.0,True
+603/junction,603,Si Lom Road,13.7262,100.528,0,0,31.0,-0.1527,-0.239,-0.2216,True,94.0,True
+26/road,26,Mahaisawan Road,13.7029,100.4885,0,0,27.0,-0.155,-0.2511,-0.1257,True,95.0,True
+206/road,206,Naradhiwas Rajanagarindra Road,13.7054,100.5383,0,0,48.0,-0.1568,-0.2636,-0.2326,True,96.0,True
+915/junction,915,Intharaphithak Road,13.7264,100.4921,2,0,40.0,-0.1629,-0.2635,-0.183,True,97.0,True
+11/toward,11,Ratchawithi Road,13.7636,100.5411,0,0,28.0,-0.1696,-0.308,-0.2083,True,98.0,True
+413/road,413,Tanao Road,13.7532,100.4985,0,0,20.0,-0.1733,-0.2781,-0.2333,True,99.0,True
+250/away,250,Phetchaburi Road,13.7485,100.566,1,0,24.0,-0.1956,-0.4223,-0.1111,True,100.0,True
+194/toward,194,Sathon Nuea Road,13.7237,100.536,1,0,31.0,-0.1971,-0.3229,-0.329,True,101.0,True
+1060/road,1060,Krung Kasem Road,13.743,100.5157,0,0,,,,,False,,False
+112/road,112,Thiam Ruam Mit Road,13.7695,100.5729,0,0,13.0,0.1495,0.372,0.1429,False,,True
+118/junction,118,Sutthisan Winitchai Road,13.7898,100.574,0,0,13.0,-0.0902,-0.0847,-0.0237,False,,True
+119/road,119,Ratchadaphisek Road,13.7897,100.5741,0,0,13.0,-0.2258,-0.3749,-0.2198,False,,True
+120/junction,120,Sutthisan Winitchai Road,13.7897,100.5744,0,0,13.0,-0.0541,-0.0775,0.0509,False,,False
+1408/road,1408,Thiam Ruam Mit Road,13.7694,100.5733,0,0,13.0,0.022,0.0778,0.0804,False,,True
+150/road,150,Rama VI Road,13.7838,100.5346,0,0,9.0,0.2476,0.519,0.2607,False,,True
+212/road,212,Ratchadaphisek Road,13.7677,100.5716,1,0,13.0,0.0484,0.1346,-0.0106,False,,False
+215/road,215,Ratchadaphisek Road,13.7728,100.5733,0,0,13.0,-0.0431,-0.0057,-0.065,False,,True
+219/road,219,Ratchadaphisek Road,13.7819,100.5739,0,0,13.0,-0.1119,-0.1484,0.0346,False,,False
+239/road,239,Phaya Thai Road,13.7398,100.5299,0,0,,,,,False,,False
+595/junction,595,Itsaraphap Road,13.7308,100.4948,2,0,,,,,False,,False

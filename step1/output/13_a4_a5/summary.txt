@@ -1,0 +1,25 @@
+13 A4 · Δ = weekday − weekend (density เฉลี่ยต่อกล้อง) · Spearman กับ n_school (500 ม.) · bootstrap 2000 รอบ
+dry_only = ใช้เฉพาะช่องที่ BMA แห้ง (หลัก) · all = ทุกช่อง
+  subset             delta  n  mean_delta    rho  ci_lo  ci_hi     p
+dry_only    delta_drop_off 99       0.237  0.065 -0.141  0.258 0.525
+dry_only     delta_pick_up 77       0.063  0.136 -0.101  0.355 0.240
+dry_only      delta_school 77       0.156  0.134 -0.107  0.359 0.245
+dry_only        delta_none 99       0.095 -0.052 -0.247  0.142 0.609
+dry_only school_minus_none 77       0.059  0.163 -0.077  0.390 0.156
+     all    delta_drop_off 99       0.237  0.075 -0.131  0.264 0.460
+     all     delta_pick_up 99       0.123  0.050 -0.141  0.234 0.626
+     all      delta_school 99       0.180  0.040 -0.157  0.237 0.697
+     all        delta_none 99       0.079 -0.012 -0.210  0.183 0.906
+     all school_minus_none 99       0.101  0.086 -0.115  0.279 0.398
+
+กล้องที่ n_school = 0: 30 · ค่ามัธยฐาน n_school 1 · max 15
+⚠️ วันหยุดมีแค่ 29–30 ส.ค. และฝนตกทั้ง 2 วัน → ข้อสังเกตเท่านั้น
+
+13 A5 · density เฉลี่ย am_peak + pm_peak วันธรรมดา ต่อกล้อง · Spearman กับ Traffy (รัศมี 500 ม., ส.ค.)
+             traffy  n   rho  ci_lo  ci_hi     p  cams_with_any
+traffy_traffic_500m 99 0.015 -0.177  0.210 0.882             51
+   traffy_road_500m 99 0.184 -0.016  0.379 0.068             91
+  traffy_count_500m 99 0.130 -0.084  0.325 0.198             95
+
+หมายเหตุ: กล้องที่อยู่ใกล้กันใช้เรื่องร้องเรียนชุดเดียวกัน (เช่น 224/225 = 35 เรื่อง) → จุดข้อมูลไม่อิสระกันเต็มที่
+Traffy มี bias ว่าใครร้องเรียน → ใช้เป็น sanity check ไม่ใช่ ground truth
