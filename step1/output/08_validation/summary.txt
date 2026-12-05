@@ -1,0 +1,25 @@
+seed 42 · 100 ภาพ · 66 กล้อง · conf 0.25
+pool ต่อกลุ่ม: {'day': 30023, 'dense': 12044, 'night': 6771, 'rain': 6170}
+
+ภาพต่อกลุ่ม × split:
+split    test  tune  All
+stratum                 
+day        10    15   25
+dense      10    15   25
+night      10    15   25
+rain       10    15   25
+All        40    60  100
+
+กล้องต่อ split: {np.str_('test'): 25, np.str_('tune'): 41}
+กล้องที่อยู่ทั้ง 2 split: 0
+ภาพสูงสุดต่อกล้อง: 3
+
+ภาพต่อ batch: {1: 25, 2: 25, 3: 25, 4: 25}
+
+YOLO เฉลี่ยต่อภาพ (2 ล้อ / 4 ล้อ+):
+         yolo_two_wheel  yolo_four_plus
+stratum                                
+day                 0.9             3.8
+dense               1.5             8.3
+night               0.2             3.0
+rain                0.0             4.1
