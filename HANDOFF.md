@@ -24,9 +24,12 @@
 | A2 ฝน | `step1/11_a2_rain.py` | `step1/output/11_a2/summary.txt` | ✅ ภาพรวมไม่เพิ่ม · บางจุดอ่อนไหว (ดูข้อ 6.4) |
 | A3 บุคลิกจราจร | `step1/12_a3_cluster.py` | `step1/output/12_a3/a3_clusters.csv` | ✅ k = 4 (silhouette 0.21) |
 | A4 / A5 | `step1/13_a4_a5.py` | `step1/output/13_a4_a5/summary.txt` | ✅ ไม่มีความสัมพันธ์มีนัยสำคัญ |
+| Pipeline (Prefect) | `flows/pipeline.py` | รันทุกขั้นตั้งแต่ scrape ถึง 13 | ✅ ขั้นที่มีผลแล้วข้ามได้ · `--from NN` / `--force` / `--skip-scrape` · 05 และ 08 เป็นขั้นมือ (ตรวจไฟล์) · ดูวิธีรันใน `step1/README.md` |
 | Dashboard | `app/streamlit_app.py` (+ `app/data.py`, `app/pages/0–6`) | อ่าน output 01, 04, 05, 07, 09–13 (ไม่คำนวณใหม่) | ✅ 7 หน้า: สรุปผล · ความหนาแน่น · A1 · A2 · A3 · A4–A5 · คุณภาพข้อมูล · หัวข้อเป็นข้อสรุป · แผนที่ 2D (pydeck) + plotly · ธีมสว่าง/มืด |
 
 **ยังไม่ได้ทำ:** สไลด์ / วิดีโอ
+
+**รันทั้ง pipeline:** `python -m pip install prefect` (ครั้งแรก) แล้ว `python flows/pipeline.py` จาก `C:/GoGo-Data`
 
 **รัน dashboard:** `python -m pip install -r app/requirements.txt` (ครั้งแรก) แล้ว `python -m streamlit run app/streamlit_app.py` จาก `C:/GoGo-Data` · หน้าคุณภาพข้อมูลแท็บภาพตัวอย่างต้องมีโฟลเดอร์ `cctv_images/` (ไม่อยู่ใน git)
 
@@ -158,7 +161,18 @@ pip install -r step1/requirements.txt
 * **A2:** ฝนไม่ได้ทำให้ density ทั้งเมืองเพิ่ม (Wilcoxon raw/k-adjusted/day-only p > 0.1 · OLS raw β −0.03 ถึง −0.05 = ลดเล็กน้อย, k-adjusted ไม่มีนัยสำคัญ) · Open-Meteo ให้ +0.04 (p < 0.001) แต่ป้ายฝนเกินจริง ใช้เป็น robustness เท่านั้น · 10 จุดอ่อนไหวสุด Δ +0.13 ถึง +0.23 ทิศเดียวกันทุกแบบ (230 พระราม 5, 529 บรมราชชนนี, 256 เพชรบุรี, 170 พหลโยธิน, 186 รัชดาฯ …) · Traffy น้ำท่วมไม่สัมพันธ์กับ Δ (p 0.36) · lag ไม่เห็นรถค้างหลังฝนหยุดชัดเจน
 * **A3:** k = 4 (silhouette 0.21 = โครงสร้างอ่อน): midday-plateau 42 / PM-build 28 / AM-peak 17 / PM-sharp 12 กล้อง · POI ไม่ต่างกันระหว่างกลุ่ม (Kruskal-Wallis p > 0.08 ทุกตัว) → ตั้งชื่อตามรูปทรงเวลา ไม่ใช่ประเภทย่าน
 * **A4:** ρ(Δ ช่วงรับส่งนักเรียน, n_school) +0.07 ถึง +0.16 ไม่มีนัยสำคัญ (วันหยุด 2 วันมีฝนทั้งคู่ → ข้อสังเกตเท่านั้น) · **A5:** ρ(peak density, Traffy) traffic +0.02 / road +0.18 (p 0.07) / ทั้งหมด +0.13 → ไม่ยืนยันกัน ระบุเป็นข้อจำกัด
-* **ถัดไป:** dashboard (Streamlit หัวข้อ 3.4) → สไลด์ → วิดีโอ
+* **✅ dashboard (Streamlit 7 หน้า) · ✅ pipeline (Prefect ดูข้อ 6.5) · ถัดไป:** สไลด์ → วิดีโอ → ส่งงาน (Drive ตั้ง "anyone with link: viewer" · ส่งลิงก์ใน MCV · โพสต์ Discord #project-showroom) กำหนดส่ง อา. 6 ธ.ค.
+
+### 6.5 Pipeline end-to-end (Prefect) — ✅ เสร็จ 5 ธ.ค.
+
+`flows/pipeline.py` ห่อสคริปต์เดิมผ่าน subprocess (ไม่แก้สคริปต์เดิม) · ลำดับ: Scrape (OSM → BMA-Rain ‖ Open-Meteo ‖ Traffy) ‖ 01 → 02/03/04 → [05] → 06 → 07 → [08] → 09 ‖ 10–13
+
+* **รันจาก terminal:** `python flows/pipeline.py` (ข้ามขั้นที่มีผลแล้ว) · `--from 07` บังคับรันใหม่ตั้งแต่ขั้นนั้น · `--force` ทุกขั้น (รวม YOLO, scrape) · `--skip-scrape`
+* **รันจาก UI:** `prefect server start` (หน้าต่าง 1) + `python flows/pipeline.py --serve` (หน้าต่าง 2 เปิดค้าง) → http://127.0.0.1:4200 → Deployments → `bangkok-pulse` → Run (Custom run ตั้ง `force` / `from_step` / `skip_scrape`)
+* **ขั้นมือ:** 05 (วาด ROI) และ 08 (ทีมนับรถ) flow แค่ตรวจว่ามี `05_roi/roi.json` และ `08_validation/validation_labels_counted.xlsx` ถ้าไม่มีจะหยุดและบอกคำสั่ง
+* **ตั้งค่าเครื่อง:** Prefect 3.9.6 ใน `C:/anaconda3/python.exe` · profile `local` มี `PREFECT_API_URL=http://127.0.0.1:4200/api` → การรันทุกแบบต้องเปิด `prefect server start` ไว้ (ยกเลิก: `prefect config unset PREFECT_API_URL` จะกลับไปใช้ server ชั่วคราว)
+* **ทดสอบแล้ว:** `--from 06 --skip-scrape` และสั่งผ่าน deployment `from_step=7` → Completed · summary.txt/CSV ทุกไฟล์ตรงกับ commit · `traffic_10min.parquet` ไบต์ต่าง (metadata pyarrow) แต่ข้อมูลเหมือนเดิมทุกแถว · dashboard test FAILS: 0 · ยังไม่ได้ทดสอบ `--force` (YOLO + scrape นาน)
+* **gotcha:** `prefect deployment run ... -p from_step=7` ถูกแปลงเป็น int แล้วโดนปฏิเสธ → ใช้ `--params '{"from_step":"7"}'` · `--watch` บน Windows ต้องตั้ง `PYTHONIOENCODING=utf-8` ไม่งั้นพิมพ์ภาษาไทยไม่ได้ · Traffy ถ้า prepare ใหม่ต้องมี `~/Downloads/bangkok_2026-08.csv`
 
 ---
 

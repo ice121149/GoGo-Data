@@ -357,7 +357,7 @@ flowchart LR
 
 - [ ] ใช้ `roi.json` จากคนที่ 2 แยกทิศ แล้วรวมเป็น `traffic_10min.parquet` (PCU, density, smooth)
 - [ ] รวมทุกแหล่งเป็น `fact_traffic` ใน DuckDB และสร้างคอลัมน์ segmentation ตามข้อ 2
-- [ ] ห่อทุกขั้นเป็น Prefect flow ให้รันได้ด้วยคำสั่งเดียว `python flows/pipeline.py`
+- [x] ห่อทุกขั้นเป็น Prefect flow ให้รันได้ด้วยคำสั่งเดียว `python flows/pipeline.py`
 
 **อา. 6 ธ.ค.**
 

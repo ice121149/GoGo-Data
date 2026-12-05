@@ -1,5 +1,32 @@
 # Step 1 — เตรียมภาพก่อนนับรถ
 
+## รันทั้ง pipeline ด้วยคำสั่งเดียว (Prefect)
+
+```bash
+python flows/pipeline.py                 # รันเฉพาะขั้นที่ยังไม่มีผล ขั้นที่มีผลแล้วจะข้าม
+python flows/pipeline.py --from 07       # บังคับรันใหม่ตั้งแต่ขั้น 07 (07, 09–13)
+python flows/pipeline.py --skip-scrape   # ใช้ข้อมูลใน web-scrape/ ที่ดึงไว้แล้ว
+python flows/pipeline.py --force         # รันใหม่ทุกขั้น รวม scrape และ YOLO (นาน)
+```
+
+**รันจาก Prefect UI (กดปุ่ม Run ได้):**
+
+1. ครั้งแรกครั้งเดียว: `prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api`
+2. หน้าต่างที่ 1: `prefect server start` แล้วเปิด http://127.0.0.1:4200
+3. หน้าต่างที่ 2: `python flows/pipeline.py --serve` (เปิดค้างไว้ ถ้าปิดจะกด Run ไม่ได้)
+4. ใน UI ไปที่ Deployments → `bangkok-pulse` → Run → Quick run หรือ Custom run (ตั้ง `force` / `from_step` เช่น `7` / `skip_scrape`) แล้วดู task และ log ได้ที่ Flow Runs
+
+ถ้าสั่งจาก terminal แทน UI: `prefect deployment run bangkok-pulse/bangkok-pulse --params '{"from_step":"7","skip_scrape":true}'` (บน Windows ถ้าใช้ `--watch` ต้องตั้ง `PYTHONIOENCODING=utf-8` ไม่งั้นจะพิมพ์ภาษาไทยไม่ได้) · ถ้าจะกลับไปใช้ server ชั่วคราวแบบเดิม: `prefect config unset PREFECT_API_URL`
+
+ลำดับใน flow: Scrape (OSM → BMA-Rain ‖ Open-Meteo ‖ Traffy) ‖ 01 → 02/03/04 → [05 ROI] → 06 → 07 → [08 นับมือ] → 09 ‖ 10 ‖ 11 ‖ 12 ‖ 13 → dashboard
+
+* flow ห่อสคริปต์เดิมผ่าน subprocess จึงไม่ได้แก้สคริปต์เดิม และให้ scraper ลองใหม่ได้ 2 ครั้ง
+* ขั้น 05 (วาด ROI) และ 08 (ทีมนับรถ) ต้องทำด้วยมือ flow ตรวจแค่ว่ามี `05_roi/roi.json` และ `08_validation/validation_labels_counted.xlsx` ถ้าไม่มีจะหยุดและบอกคำสั่งที่ต้องรันเอง
+* Traffy ต้องมีไฟล์ CSV รายเดือนที่ `~/Downloads/bangkok_2026-08.csv` ถ้ารันใหม่
+* ทดสอบแล้วด้วย `--from 06 --skip-scrape` (~2.5 นาที) ได้ summary.txt และ CSV ทุกไฟล์ตรงกับเวอร์ชันที่ commit ไว้
+
+## รันทีละขั้น
+
 รันจากโฟลเดอร์ `Project` ตามลำดับ (ติดตั้งด้วย `pip install -r step1/requirements.txt` ดูวิธีบน Mac ในหัวข้อ "วิธีรัน YOLO บน Mac")
 
 ```bash

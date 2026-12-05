@@ -11,7 +11,7 @@ python3 -m venv .venv && .venv/bin/pip install -r web-scrape/BMA-Rain/requiremen
 .venv/bin/python web-scrape/BMA-Rain/bma_rain.py --from-raw         # parse HTML ดิบใหม่ ไม่เปิดเว็บ
 ```
 
-ใช้จาก Prefect: `from bma_rain import run; run(input_path=<csv พิกัดกล้อง>, output_path=<โฟลเดอร์>)`
+`flows/pipeline.py` (Prefect) เรียกสคริปต์นี้ผ่าน subprocess โดยรันหลัง OSM เพราะใช้พิกัดกล้องจาก `osm_features.csv` · ถ้าจะเรียกจากโค้ดเอง: `from bma_rain import run; run(input_path=<csv พิกัดกล้อง>, output_path=<โฟลเดอร์>)`
 
 ## ทำไมต้องใช้ Playwright
 
