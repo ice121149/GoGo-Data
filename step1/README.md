@@ -27,7 +27,7 @@ python flows/pipeline.py --force         # รันใหม่ทุกขั�
 
 ## รันทีละขั้น
 
-รันจากโฟลเดอร์ `Project` ตามลำดับ (ติดตั้งด้วย `pip install -r step1/requirements.txt` ดูวิธีบน Mac ในหัวข้อ "วิธีรัน YOLO บน Mac")
+รันจากโฟลเดอร์ `Project` ตามลำดับ (ติดตั้งด้วย `pip install -r step1/requirements.txt` ดูวิธีบน Mac ในหัวข้อ "วิธีรัน YOLO บน Mac" · ถ้าจะ scrape BMA-Rain ใหม่ ต้องรัน `python -m playwright install chromium` เพิ่ม)
 
 ```bash
 python3 step1/01_parse_qc.py        # parse ชื่อไฟล์ + ตรวจคุณภาพทุกภาพ (~1–2 นาที)

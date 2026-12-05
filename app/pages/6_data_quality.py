@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from PIL import Image, ImageDraw
 
-from data import (IMG_DIR, REGION_TH, download, header, kpi, load_detections, load_fact, load_processed, load_roi, pal,
+from data import (IMG_DIR, REGION_TH, cam_label, download, header, kpi, load_detections, load_fact, load_processed, load_roi, pal,
                   read_csv, style_fig)
 
 p = pal()
@@ -51,7 +51,10 @@ else:
     roi = load_roi()
     c1, c2, c3 = st.columns([1, 1, 2])
     cam_ids = sorted(proc["camera_id"].unique(), key=lambda x: x.zfill(8))
-    cam = c1.selectbox("กล้อง", cam_ids, index=cam_ids.index("233") if "233" in cam_ids else 0)
+    fc = load_fact().drop_duplicates("camera_id").set_index("camera_id")
+    road_th = fc["road_name"].fillna(fc["road_name_en"]).fillna("ไม่ทราบถนน")
+    cam = c1.selectbox("กล้อง", cam_ids, index=cam_ids.index("233") if "233" in cam_ids else 0,
+                       format_func=lambda c: cam_label(road_th.get(c, "ไม่ทราบถนน"), "road", c))
     pc = proc[proc["camera_id"] == cam]
     day = c2.selectbox("วันที่", sorted(pc["date"].unique()))
     pdd = pc[pc["date"] == day].sort_values("tod")

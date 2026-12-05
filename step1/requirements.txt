@@ -6,3 +6,11 @@ opencv-python
 pillow
 imagehash
 prefect>=3
+matplotlib
+scipy
+statsmodels
+scikit-learn
+openpyxl
+requests
+lxml
+playwright        # หลังติดตั้ง: python -m playwright install chromium

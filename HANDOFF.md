@@ -45,6 +45,7 @@ cd GoGo-Data
 python3 -m venv .venv
 source .venv/bin/activate          # ต้องรันบรรทัดนี้ทุกครั้งที่เปิด Terminal ใหม่
 pip install -r step1/requirements.txt
+python -m playwright install chromium   # ใช้เฉพาะตอน scrape BMA-Rain ใหม่
 ```
 
 * **ภาพดิบ `cctv_images/` ไม่อยู่ใน GitHub** (1.6 GB) ให้โหลดจาก Google Drive ของวิชา แล้ววางไว้ที่ `cctv_images/<camera_id>/*.jpg` ในโฟลเดอร์ repo
@@ -173,6 +174,7 @@ pip install -r step1/requirements.txt
 * **ตั้งค่าเครื่อง:** Prefect 3.9.6 ใน `C:/anaconda3/python.exe` · profile `local` มี `PREFECT_API_URL=http://127.0.0.1:4200/api` → การรันทุกแบบต้องเปิด `prefect server start` ไว้ (ยกเลิก: `prefect config unset PREFECT_API_URL` จะกลับไปใช้ server ชั่วคราว)
 * **ทดสอบแล้ว:** `--from 06 --skip-scrape` และสั่งผ่าน deployment `from_step=7` → Completed · summary.txt/CSV ทุกไฟล์ตรงกับ commit · `traffic_10min.parquet` ไบต์ต่าง (metadata pyarrow) แต่ข้อมูลเหมือนเดิมทุกแถว · dashboard test FAILS: 0 · ยังไม่ได้ทดสอบ `--force` (YOLO + scrape นาน)
 * **gotcha:** `prefect deployment run ... -p from_step=7` ถูกแปลงเป็น int แล้วโดนปฏิเสธ → ใช้ `--params '{"from_step":"7"}'` · `--watch` บน Windows ต้องตั้ง `PYTHONIOENCODING=utf-8` ไม่งั้นพิมพ์ภาษาไทยไม่ได้ · Traffy ถ้า prepare ใหม่ต้องมี `~/Downloads/bangkok_2026-08.csv`
+* **ตรวจโค้ด 5 ธ.ค. (หลัง pipeline):** `step1/requirements.txt` เพิ่ม matplotlib, scipy, statsmodels, scikit-learn, openpyxl, requests, lxml, playwright (ก่อนหน้านี้ `.venv` ใหม่จะรัน 08–13 และ scraper ไม่ได้) · ตัวเลือกกล้องในหน้าคุณภาพข้อมูลแสดงชื่อถนนแล้ว · ผลตรวจ: compile ทุกไฟล์ผ่าน · pipeline ข้ามทุกขั้น → Completed · dashboard 8 หน้า FAILS: 0
 
 ---
 
