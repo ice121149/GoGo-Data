@@ -1,0 +1,154 @@
+fact_traffic: 71,190 rows x 54 cols (= traffic_10min 71,190)
+cameras: 99  keys unique: yes
+
+NaN % per column:
+  camera_id                  0.00
+  region                     0.00
+  direction                 83.19
+  pair_id                   84.96
+  view_type                  0.00
+  slot                       0.00
+  date                       0.00
+  hour                       0.00
+  day_type                   0.00
+  light                      2.86
+  has_image                  0.00
+  n_two_wheel                5.05
+  n_four_plus                5.05
+  pcu                        5.05
+  n_static_removed           5.05
+  pcu_p95                    0.00
+  density                    5.05
+  density_smooth             4.15
+  time_band                  0.00
+  school_window              0.00
+  om_hour_end                0.00
+  rain_mm                    0.00
+  rain_level                 0.00
+  rain_phase                 0.00
+  hours_since_rain           0.00
+  rain_prev_1h               0.00
+  bma_station_id             0.00
+  bma_station_dist_km        0.00
+  bma_rain_1h                0.00
+  bma_rain_10m               0.00
+  bma_raining                0.00
+  bma_rain_level             0.00
+  lat                        0.00
+  lon                        0.00
+  road_name                  0.00
+  road_name_en               0.00
+  highway                    0.00
+  oneway                     0.00
+  n_school                   0.00
+  n_office                   0.00
+  n_mall                     0.00
+  n_retail                   0.00
+  n_transit                  0.00
+  n_hospital                 0.00
+  n_market                   0.00
+  lanes_per_dir              8.85
+  lanes_source               8.85
+  road_class                 0.00
+  traffy_count_500m          0.00
+  traffy_traffic_500m        0.00
+  traffy_road_500m           0.00
+  traffy_flood_500m          0.00
+  traffy_flood_day           0.00
+  congestion_level           5.05
+
+check slot -> Open-Meteo hour_end:
+                     slot               om_hour_end
+2026-08-25 14:00:00+07:00 2026-08-25 15:00:00+07:00
+2026-08-25 14:10:00+07:00 2026-08-25 15:00:00+07:00
+2026-08-25 14:50:00+07:00 2026-08-25 15:00:00+07:00
+
+time_band:
+time_band
+midday     30849
+pm_peak    18984
+am_peak    11865
+evening     7119
+early       2373
+
+school_window:
+school_window
+none        56952
+drop_off     7119
+pick_up      7119
+
+rain_level:
+rain_level
+light             43578
+dry               24318
+moderate_heavy     3294
+
+bma_rain_level (primary for A2):
+bma_rain_level
+dry               64072
+light              5064
+moderate_heavy     2054
+
+Open-Meteo vs BMA, raining or not (camera x slot):
+bma_raining  False  True 
+om_raining               
+False        21108     60
+True         39421   1781
+
+Open-Meteo rain_level vs bma_rain_level (camera x slot):
+bma_rain_level    dry  light  moderate_heavy
+rain_level                                  
+dry             20941    175              52
+light           32691   4119            1536
+moderate_heavy   2486    159             211
+
+congestion_level:
+congestion_level
+low       36240
+medium    17960
+high      13393
+None       3597
+
+road_class (cameras):
+road_class
+not_eligible    73
+eligible        26
+road_class of paired cameras (A1):
+pair_id camera_id direction      road_name  lanes_per_dir  oneway   road_class
+     P1       137        in    ถนนลาดพร้าว              3    True     eligible
+     P1       136       out    ถนนลาดพร้าว              3    True     eligible
+     P2       176        in    ถนนพหลโยธิน              3    True     eligible
+     P2       177       out ถนนกำแพงเพชร 1              3    True     eligible
+     P3       178        in    ถนนพหลโยธิน              3    True     eligible
+     P3       179       out    ถนนพหลโยธิน              3    True     eligible
+     P4       224        in  ถนนรัชดาภิเษก              3    True     eligible
+     P4       225       out  ถนนรัชดาภิเษก              3    True     eligible
+     P5       126        in  ถนนรัชดาภิเษก              4    True     eligible
+     P5       127       out  ถนนรัชดาภิเษก              4    True     eligible
+     P6      1132        in    ถนนเจริญนคร              3    True     eligible
+     P6      1078       out    ถนนเจริญนคร              3    True     eligible
+     P7        70        in      ถนนสามเสน              2   False not_eligible
+     P7      1361       out      ถนนสามเสน              2   False not_eligible
+     P8      1063       out ถนนพระรามที่ 5              3   False     eligible
+     P8       233       out ถนนพระรามที่ 5              3   False     eligible
+
+lanes_source (cameras):
+lanes_source
+audit    68
+osm      21
+None     10
+
+cameras with any Traffy within 500 m: 95
+total camera-ticket pairs: 894
+top 10 cameras by traffy_count_500m:
+camera_id      road_name  traffy_count_500m  traffy_traffic_500m  traffy_road_500m  traffy_flood_500m
+      224  ถนนรัชดาภิเษก                 35                    0                34                  0
+      225  ถนนรัชดาภิเษก                 35                    0                34                  0
+       82    ถนนราชปรารภ                 33                    4                27                  1
+      500     ถนนราชดำริ                 30                    6                24                  0
+      256    ถนนเพชรบุรี                 26                    6                20                  0
+      599   ถนนสุรศักดิ์                 20                    2                15                  3
+     1815 ถนนอโศก-ดินแดง                 19                    1                14                  4
+      250    ถนนเพชรบุรี                 19                    5                12                  1
+      251    ถนนเพชรบุรี                 19                    6                11                  2
+      595     ถนนอิสรภาพ                 18                    4                12                  2
