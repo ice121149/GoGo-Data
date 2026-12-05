@@ -1,0 +1,6 @@
+playwright
+pandas
+pyarrow
+numpy
+lxml
+# หลังติดตั้ง: python -m playwright install chromium

@@ -8,6 +8,7 @@ python3 step1/02_camera_audit.py    # ทำ contact sheet + camera_audit.csv
 python3 step1/03_preprocess.py      # ทำภาพตัวอย่าง before/after ของการ preprocess
 python3 step1/04_detect.py          # รัน YOLO ทุกภาพที่ใช้ได้ (นาน ดูหัวข้อ "วิธีรัน YOLO บน Mac")
 python3 step1/05_draw_roi.py        # วาด ROI (เปิดหน้าต่างให้คลิก ไม่ต้องรอ YOLO)
+python3 step1/06_count_density.py   # นับรถใน ROI → traffic_10min.parquet (~15 วินาที)
 ```
 
 ปรับเกณฑ์ที่หัวไฟล์ `01_parse_qc.py` แล้วรัน `python3 step1/01_parse_qc.py --flags-only` (ไม่ต้องอ่านภาพใหม่)
@@ -38,6 +39,9 @@ step1/
     ├── 05_roi/                 ← จาก 05_draw_roi.py (อ่าน 02_camera_audit/)
     │   ├── roi.json
     │   └── preview/
+    ├── 06_density/             ← จาก 06_count_density.py (อ่าน 01, 02, 04, 05)
+    │   ├── traffic_10min.parquet, traffic_10min.csv
+    │   └── summary.txt
     └── _to_delete/             ← ไฟล์ตรวจสอบชั่วคราว ลบได้
 ```
 
@@ -268,7 +272,31 @@ python3 step1/05_draw_roi.py --preview        # ทำภาพ ROI ทับภ
 
 ใช้สำหรับ: ขั้นถัดไปจะเช็กว่าจุดล้อแตะถนน (`bx`, `by` ใน `detections.parquet`) อยู่ในกรอบไหน ถ้าไม่อยู่ในกรอบไหนเลยจะไม่นับ ส่วนกรอบ `toward`/`away` ใช้แยกทิศ
 
-**สถานะตอนนี้:** `roi.json` มี ROI ครบ 99 กล้อง (ข้ามกล้อง 301 ที่ `usable = no`) · `checked` 33 กล้อง = คนในทีมตรวจหรือวาดในหน้าเว็บ (ถึงกล้อง 82 ในลำดับ ในนั้นวาดเองหรือแก้ 7 กล้อง: 230, 256, 939, 26, 68, 75, 82) · `claude_draft` 66 กล้อง = ร่างตามแนวถนนจริงจากภาพที่มีเส้นตารางพิกัด และตรวจทับภาพแล้ว · กรอบทั้งหมด: `road` 54 / `junction` 31 / `toward` 14 / `away` 14 · กล้อง 150, 256, 939 แยกทิศไม่ชัด จึงเป็นกรอบ `road` กรอบเดียว · กล้อง 233 (คู่ P8) เห็นรถสองทิศ แบ่งเป็น `away` / `toward` ไว้ ต้องให้ทีมเลือกว่าฝั่งไหนคือขาเข้า · ไฟล์ระหว่างทาง `roi_user.json` (งานจากหน้าเว็บ) และ `roi_before_merge.json` (สำรองก่อนรวม) ย้ายไปไว้ที่ `_to_delete/to_delete_from_05/` แล้ว
+**สถานะตอนนี้:** `roi.json` มี ROI ครบ 99 กล้อง (ข้ามกล้อง 301 ที่ `usable = no`) · `checked` 33 กล้อง = คนในทีมตรวจหรือวาดในหน้าเว็บ (ถึงกล้อง 82 ในลำดับ ในนั้นวาดเองหรือแก้ 7 กล้อง: 230, 256, 939, 26, 68, 75, 82) · `claude_draft` 66 กล้อง = ร่างตามแนวถนนจริงจากภาพที่มีเส้นตารางพิกัด และตรวจทับภาพแล้ว · กรอบทั้งหมด: `road` 54 / `junction` 31 / `toward` 14 / `away` 14 · กล้อง 150, 256, 939 แยกทิศไม่ชัด จึงเป็นกรอบ `road` กรอบเดียว · กล้อง 233 (คู่ P8) เห็นรถสองทิศ แบ่งเป็น `away` / `toward` → ตัดสินแล้ว: `toward` = ขาเข้า, `away` = ขาออก · ไฟล์ระหว่างทาง `roi_user.json` (งานจากหน้าเว็บ) และ `roi_before_merge.json` (สำรองก่อนรวม) ย้ายไปไว้ที่ `_to_delete/to_delete_from_05/` แล้ว
+
+### `06_count_density.py` — นับรถใน ROI → ตาราง density ราย 10 นาที
+
+```bash
+python3 step1/06_count_density.py              # ค่าเริ่มต้น conf 0.25
+python3 step1/06_count_density.py --conf 0.3   # ลองเกณฑ์อื่น
+```
+
+ขั้นตอน: กรองรถ (`two_wheel`/`four_plus`, conf ≥ 0.25) → เช็กจุดล้อ (`bx`, `by`) อยู่ใน ROI ไหน (นอกกรอบ = ทิ้ง) → **static filter** กรอบที่ IoU > 0.8 กับภาพก่อนหน้า (ห่าง ≤ 20 นาที) ต่อกันเป็นสาย ≥ 7 ช่อง = รถจอด ตัดทั้งสาย → รวมต่อ `camera_id × region × slot` → เติมช่องเวลาให้ครบ 06:00–20:50 × 7 วัน → normalize ด้วย P95
+
+**ได้ไฟล์ใน `output/06_density/`:** `traffic_10min.parquet` / `.csv` (1 แถว = กล้อง × region × ช่อง 10 นาที, 71,190 แถว) และ `summary.txt` (สถิติ + กล้องที่รถอยู่ใน ROI < 40% + ชั่วโมง peak ของคู่ P1–P8)
+
+| คอลัมน์ | ความหมาย |
+| --- | --- |
+| `camera_id`, `region` | กล้อง และกรอบ ROI (`road` / `junction` / `toward` / `away`) |
+| `direction`, `pair_id`, `view_type` | `in`/`out` จาก `camera_audit` (เฉพาะกรอบ `road`/`junction`; กล้อง 233: `toward` = in, `away` = out) · คู่ P1–P8 |
+| `slot` | ช่อง 10 นาที (ปัดลง) **tz-aware Asia/Bangkok** · `date`, `hour`, `day_type`, `light` |
+| `has_image` | มีภาพ `ok` ในช่องนั้นไหม |
+| `n_two_wheel`, `n_four_plus`, `pcu` | จำนวนรถหลังตัดรถจอด · PCU: จักรยาน/มอเตอร์ไซค์ 0.5, car 1, bus/truck 2.5, train 1.0 · **ไม่มีภาพ = NaN** (ภาพ ok ไม่เจอรถ = 0) |
+| `n_static_removed` | จำนวนกรอบที่ตัดเป็นรถจอด |
+| `pcu_p95`, `density` | `density = pcu ÷ P95` ของกล้อง+region (เกิน 1 ได้) |
+| `density_smooth` | rolling median แบบ centered ภายในวัน 3 ช่อง (`junction` 6 ช่อง) |
+
+**ผลรอบล่าสุด (5 ธ.ค.):** รถอยู่ใน ROI 297,098 / 418,862 กรอบ (70.9%) · static ตัด 3,396 (1.1%; มากสุดกล้อง 112 = 25%) · NaN 5.1% (27/08 = 20%) · ตัดกล้อง 301 (ไม่มี ROI) และช่อง 21:00 (มีภาพครึ่งเดียว) · เกณฑ์ IoU 0.8 / สาย ≥ 7 / PCU / window เป็นค่าเริ่มต้น ยังไม่ validate
 
 ## วิธีรัน YOLO บน Mac
 

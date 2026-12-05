@@ -1,0 +1,131 @@
+﻿station_id,rain_id,name,name_en,district,district_en,lat,lon
+RF.BBN.01,45.0,สนข.บางบอน,Bang Bon District Office,บางบอน,Bang Bon,13.63392,100.36884
+RF.BBN.02,130.0,จุดวัด ค.บางบอน-ค.สะแกงาม,"Khlong Bang Bon Measurement Point, Khlong Sakae Ngam",บางบอน,Bang Bon,13.64255,100.37952
+RF.BKA.01,16.0,สนข.บางเขน,Bang Khen District Office,บางเขน,Bang Khen,13.87349,100.59643
+RF.BKA.02,59.0,จุดวัด ค.บางบัว,Khlong Bang Bua Measurement Point,บางเขน,Bang Khen,13.85796,100.58682
+RF.BKE.01,44.0,สนข.บางแค,Bang Khae District Office,บางแค,Bang Khae,13.69622,100.40919
+RF.BKE.02,113.0,ค.ราชมนตรี-ภาษีเจริญ,"Khlong Phasi Charoen Measurement Point, Khlong Ratchamontri",บางแค,Bang Khae,13.70754,100.42622
+RF.BKE.03,53.0,ส.คลองบางจาก,Khlong Bang Chak Pumping Station,บางแค,Bang Khae,13.71471,100.39555
+RF.BKE.04,24.0,หมู่บ้านเศรษฐกิจ ซอย 26,"Setthakit Village Pumping Station, Soi 26",บางแค,Bang Khae,13.72167,100.37676
+RF.BKL.01,6.0,สนข.บางคอแหลม,Bang Kho Laem District Office,บางคอแหลม,Bang Kho Laem,13.69311,100.50229
+RF.BKL.02,84.0,ส.วัดไทร,Khlong Wat Sai Pumping Station,บางคอแหลม,Bang Kho Laem,13.68653,100.51643
+RF.BKM.01,28.0,สนข.บึงกุ่ม,Bueng Kum District Office,บึงกุ่ม,Bueng Kum,13.7855,100.66949
+RF.BKN.01,35.0,สนข.บางกอกน้อย,Bangkok Noi District Office,บางกอกน้อย,Bangkok Noi,13.77078,100.46806
+RF.BKN.02,109.0,ส.คลองมอญ,Khlong Mon Pumping Station,บางกอกน้อย,Bangkok Noi,13.74714,100.48531
+RF.BKP.02,72.0,จุดวัด ค.แสนแสบ-เขตบางกะปิ,"Khlong Saen Saep Measurement Point, Bang Kapi District Office",บางกะปิ,Bang Kapi,13.76528,100.64773
+RF.BKT.01,46.0,สนข.บางขุนเทียน,Bang Khun Thian District Office,บางขุนเทียน,Bang Khun Thian,13.66083,100.43531
+RF.BKT.02,121.0,ส.คลองเลนเปน,Khlong Len Pen Pumping Station,บางขุนเทียน,Bang Khun Thian,13.607,100.41311
+RF.BKT.03,122.0,ส.คลองระหาญ,Khlong Rahan Pumping Station,บางขุนเทียน,Bang Khun Thian,13.60381,100.39465
+RF.BKT.04,123.0,ส.คลองราชมนตรี,Khlong Phraya Ratchamontri Pumping Station,บางขุนเทียน,Bang Khun Thian,13.62782,100.4394
+RF.BKT.05,131.0,ส.คลองสนามชัย,Khlong Sanam Chai Pumping Station,บางขุนเทียน,Bang Khun Thian,13.63802,100.44763
+RF.BKY.01,36.0,สนข.บางกอกใหญ่,Bangkok Yai District Office,บางกอกใหญ่,Bangkok Yai,13.72332,100.47622
+RF.BKY.02,111.0,ส.คลองบางกอกใหญ่,Khlong Bangkok Yai Pumping Station,บางกอกใหญ่,Bangkok Yai,13.74022,100.49012
+RF.BNA.01,32.0,สนข.บางนา,Bang Na District Office,บางนา,Bang Na,13.68095,100.59184
+RF.BNA.02,86.0,ส.บางนา,Khlong Bang Na Pumping Station,บางนา,Bang Na,13.67493,100.58757
+RF.BNA.03,87.0,จุดวัด ค.บางนา-ถ.ศรีนครินทร์,"Khlong Bang Na Measurement Point, Thanon Srinakarin",บางนา,Bang Na,13.66106,100.63942
+RF.BPD.01,37.0,สนข.บางพลัด,Bang Phlat District Office,บางพลัด,Bang Phlat,13.79429,100.50479
+RF.BRK.01,4.0,สนข.บางรัก,Bang Rak District Office,บางรัก,Bang Rak,13.73067,100.52382
+RF.BRK.02,75.0,ส.กรุงเกษม,Krung Kasem Pumping Station,บางรัก,Bang Rak,13.73042,100.51397
+RF.BSU.01,10.0,สนข.บางซื่อ,Bang Sue District Office,บางซื่อ,Bang Sue,13.80973,100.53723
+RF.BSU.02,63.0,ส.คลองบางเขนใหม่,Khlong Bang Khen Mai Pumping Station,บางซื่อ,Bang Sue,13.81729,100.5105
+RF.BSU.03,65.0,ส.คลองบางซื่อ,Khlong Bang Sue Pumping Station,บางซื่อ,Bang Sue,13.80023,100.51848
+RF.BSU.04,,ซ.สะพานขวา,,บางซื่อ,,,
+RF.CTC.01,12.0,บ่อสูบศาลอาญารัชดา,"Criminal Court Pumping Station, Ratchadaphisek Road",จตุจักร,Chatuchak,13.80967,100.57498
+RF.CTC.02,93.0,ส.รัชดา-วิภาวดี,Ratchada-Vibhavadi Pumping Station,จตุจักร,Chatuchak,13.83022,100.55723
+RF.CTC.03,51.0,จุดวัด ถ.เทศบาลสงเคราะห์,Thanon Thetsaban Songkhro Measurement Point,จตุจักร,Chatuchak,13.83978,100.54175
+RF.DDG.02,55.0,ศูนย์ฯ (ดินแดง),"Bangkok Flood Control Center, Drainage and Sewerage Department",ดินแดง,Din Daeng,13.76902,100.55452
+RF.DMG.01,14.0,สนข.ดอนเมือง,Don Mueang District Office,ดอนเมือง,Don Mueang,13.91053,100.59492
+RF.DST.01,9.0,สนข.ดุสิต,Dusit District Office,ดุสิต,Dusit,13.77693,100.52032
+RF.DST.02,68.0,ส.สามเสน,Khlong Samsen Pumping Station,ดุสิต,Dusit,13.78483,100.50825
+RF.HKG.01,17.0,สนข.ห้วยขวาง,Huai Khwang District Office,ห้วยขวาง,Huai Khwang,13.77678,100.57906
+RF.HKG.02,73.0,ส.สามเสน-ค.แสนแสบ,"Khlong Samsen Pumping Station, Khlong Saen Saep",ห้วยขวาง,Huai Khwang,13.74842,100.5992
+RF.JTG.01,40.0,สนข.จอมทอง,Chom Thong District Office,จอมทอง,Chom Thong,13.67744,100.48427
+RF.JTG.02,115.0,จุดวัด ค.สนามชัย-ค.บางขุนเทียน,"Khlong Sanam Chai Measurement Point, Khlong Bang Khun Thian",จอมทอง,Chom Thong,13.70123,100.46491
+RF.JTG.03,118.0,ส.คลองสี่บาท,Khlong Si Baht Pumping Station,จอมทอง,Chom Thong,13.67325,100.44615
+RF.KNY.02,61.0,จุดวัด ค.ลำชะล่า-ถ.นวมินทร์,"Khlong Lamchala Measurement Point, Thanon Nawamin",คันนายาว,Khan Na Yao,13.83637,100.66131
+RF.KSN.01,34.0,สนข.คลองสาน,Khlong San District Office,คลองสาน,Khlong San,13.73044,100.50947
+RF.KSN.02,125.0,ส.คลองบางไส้ไก่,Khlong Bang Sai Kai Pumping Station,คลองสาน,Khlong San,13.70692,100.49737
+RF.KSW.01,21.0,สนข.คลองสามวา,Khlong Sam Wa District Office,คลองสามวา,Khlong Sam Wa,13.8599,100.70424
+RF.KSW.02,58.0,ปตร.คลองสามวา,Khlong Sam Wa Water Gate,คลองสามวา,Khlong Sam Wa,13.85954,100.72909
+RF.KSW.03,96.0,จุดวัด ค.เก้า-วัดศรีสุขฯ,"Khlong Kao Measurement Point, Wat Si Suk Sathaporn",คลองสามวา,Khlong Sam Wa,13.92046,100.79228
+RF.KTY.01,30.0,สนข.คลองเตย,Khlong Toei District Office,คลองเตย,Khlong Toei,13.70791,100.58363
+RF.KTY.02,80.0,ส.พระราม 4,Rama IV Pumping Station,คลองเตย,Khlong Toei,13.7087,100.55457
+RF.KTY.03,81.0,ส.พระโขนง,Phra Khanong Pumping Station,คลองเตย,Khlong Toei,13.70857,100.59542
+RF.KTY.04,82.0,ส.คลองเตย,Khlong Toei Pumping Station,คลองเตย,Khlong Toei,13.70628,100.58752
+RF.KTY.05,95.0,จุดวัดสวนเบญจสิริ,Benjasiri Park Rain Measurement Station,คลองเตย,Khlong Toei,13.73159,100.56745
+RF.LKB.02,76.0,ปตร.คลองประเวศฯ-ลาดกระบัง,"Khlong Prawet Burirom Water Gate, Lat Krabang",ลาดกระบัง,Lat Krabang,13.72386,100.74979
+RF.LKB.03,103.0,ค.ประเวศฯ-รพ.ลาดกระบัง,"Khlong Prawet Burirom Measurement Point, Lat Krabang Hospital",ลาดกระบัง,Lat Krabang,13.72398,100.78407
+RF.LKB.04,104.0,จุดวัด ค.ประเวศฯ-ถ.ร่วมพัฒนา,"Khlong Prawet Burirom Measurement Point, Thanon Ruam Phatthana",ลาดกระบัง,Lat Krabang,13.70097,100.85106
+RF.LPW.01,20.0,สนข.ลาดพร้าว,Lat Phrao District Office,ลาดพร้าว,Lat Phrao,13.80353,100.60746
+RF.LSI.01,13.0,สนข.หลักสี่,Lak Si District Office,หลักสี่,Lak Si,13.88748,100.57893
+RF.LSI.02,60.0,ส.คลองตาอูฐ,Khlong Ta Uth Pumping Station,หลักสี่,Lak Si,13.89981,100.58666
+RF.LSI.03,49.0,จุดวัดศูนย์ราชการ-ถ.แจ้งวัฒนะ,Government Center Measurement Point- Thanon Chaeng Watthana,หลักสี่,Lak Si,13.8921,100.56383
+RF.MBR.01,22.0,สนข.มีนบุรี,Min Buri District Office,มีนบุรี,Min Buri,13.8136,100.73122
+RF.MBR.02,62.0,ปตร.ประชาร่วมใจ,"Khlong Saen Saep Water Gate, Thanon Pracharuamjai",มีนบุรี,Min Buri,13.8212,100.74717
+RF.MBR.03,64.0,ปตร.บึงขวาง,Khlong Bueng Khwang Water Gate,มีนบุรี,Min Buri,13.79988,100.74482
+RF.MBR.05,101.0,จุดวัด ค.บึงใหญ่-วัดทองสัมฤทธิ์,"Khlong Bueng Yai Measurement Point, Wat Thong Samrit",มีนบุรี,Min Buri,13.80045,100.78827
+RF.NJK.01,23.0,สนข.หนองจอก,Nong Chok District Office,หนองจอก,Nong Chok,13.85584,100.86259
+RF.NJK.02,89.0,ปตร.คลองแสนแสบ,Khlong Saen Saep Nong Chok Pumping Station,หนองจอก,Nong Chok,13.85516,100.87292
+RF.NJK.03,97.0,จุดวัด ค.สิบสอง-ถ.ประชาสำราญ,"Khlong Sib Song Measurement Point, Thanon Prachasamran",หนองจอก,Nong Chok,13.91368,100.86244
+RF.NJK.04,98.0,ปตร.คลองสิบสาม,Khlong Sib Sam Water Gate,หนองจอก,Nong Chok,13.85859,100.86754
+RF.NJK.05,100.0,ปตร.คลองหลวงแพ่ง,Khlong Luang Paeng Water Gate,หนองจอก,Nong Chok,13.81321,100.93742
+RF.NJK.06,102.0,จุดวัด ค.ลำผักชี-รร.ลำผักชี,"Khlong Lam Phak Chi Measurement Point, Lam Phak Chi School",หนองจอก,Nong Chok,13.79205,100.83524
+RF.NJK.07,99.0,จุดวัด ค.แสนแสบ-วัดทรัพย์ฯ,"Khlong Saen Saep Measurement Point, Wat Thap Samoson Nikorn Kasem",หนองจอก,Nong Chok,13.8515,100.80361
+RF.NKM.01,47.0,สนข.หนองแขม,Nong Khaem District Office,หนองแขม,Nong Khaem,13.70574,100.34931
+RF.NKM.02,117.0,จุดวัด ค.ทวีฯ-ค.ภาษีฯ,"Khlong Thawee Watthana Measurement Point, Khlong Phasi Charoen",หนองแขม,Nong Khaem,13.69168,100.38097
+RF.NKM.03,,จุดวัด ค.ภาษีฯ-ค.มหาศร,,หนองแขม,,,
+RF.PKN.01,31.0,สนข.พระโขนง,Phra Khanong District Office,พระโขนง,Phra Khanong,13.70233,100.60197
+RF.PKN.02,83.0,ส.คลองเจ็ก,Khlong Chek Pumping Station,พระโขนง,Phra Khanong,13.69223,100.58991
+RF.PKN.03,85.0,ส.บางอ้อ,Khlong Bang O Pumping Station,พระโขนง,Phra Khanong,13.68212,100.59254
+RF.PKN.04,91.0,ส.บางจาก,Khlong Bang Chak Pumping Station,พระโขนง,Phra Khanong,13.6891,100.59068
+RF.PNK.01,1.0,สนข.พระนคร,Phra Nakhon District Office,พระนคร,Phra Nakhon,13.7649,100.49872
+RF.PNK.02,70.0,ส.เทเวศร์,Khlong Thewet Pumping Station,พระนคร,Phra Nakhon,13.77191,100.5011
+RF.PNK.03,54.0,ปากคลองตลาด,Pak Khlong Talat,พระนคร,Phra Nakhon,13.74228,100.49454
+RF.PPS.01,2.0,สนข.ป้อมปราบฯ,Pomprap Sattruphai District Office,ป้อมปราบฯ,Pom Prap Sattru Phai,13.75826,100.51304
+RF.PSC.01,39.0,สนข.ภาษีเจริญ,Phasi Charoen District Office,ภาษีเจริญ,Phasi Charoen,13.71441,100.43696
+RF.PSC.03,110.0,จุดวัด ค.บางเชือกหนัง-ถ.พุทธมณฑลสาย 1,"Khlong Bang Chueak Nang Measurement Point, Thanon Phutthamonthon Sai 1",ภาษีเจริญ,Phasi Charoen,13.74223,100.42765
+RF.PSC.04,112.0,ส.คลองภาษีเจริญ,Khlong Phasi Charoen Pumping Station,ภาษีเจริญ,Phasi Charoen,13.72204,100.46863
+RF.PSC.05,127.0,จุดวัด ค.บางเชือกหนัง-วัดปากน้ำฝั่งใต้,"Khlong Bang Chueak Nang Measurement Point, Khlong Pak Nam Tai",ภาษีเจริญ,Phasi Charoen,13.74357,100.45954
+RF.PTW.01,8.0,สนข.ปทุมวัน,Pathum Wan District Office,ปทุมวัน,Pathum Wan,13.74493,100.5222
+RF.PTW.02,94.0,ปตร.คลองอรชร,Khlong Oracharn Pumping Station,ปทุมวัน,Pathum Wan,13.74807,100.53618
+RF.PWT.01,26.0,สนข.ประเวศ,Prawet District Office,ประเวศ,Prawet,13.71701,100.69472
+RF.PWT.02,77.0,ปตร.วัดกระทุ่มฯ,"Khlong Prawet Burirom Water Gate, Wat Krathum Suea Pla",ประเวศ,Prawet,13.7241,100.68957
+RF.PWT.03,105.0,จุดวัดบึงหนองบอน,Bueng Nong Bon,ประเวศ,Prawet,13.69529,100.65375
+RF.PYT.01,11.0,สนข.พญาไท,Phaya Thai District Office,พญาไท,Phaya Thai,13.78003,100.54287
+RF.PYT.02,,ค.สามเสน ถ.พระราม 6,,พญาไท,,,
+RF.RBN.01,41.0,สนข.ราษฎร์บูรณะ,Rat Burana District Office,ราษฏร์บูรณะ,Rat Burana,13.68207,100.50586
+RF.RBN.02,119.0,ส.คลองแจงร้อน,Khlong Chaeng Ron Pumping Station,ราษฏร์บูรณะ,Rat Burana,13.67627,100.52097
+RF.RTW.01,19.0,สนข.ราชเทวี,Ratchathewi District Office,ราชเทวี,Ratchathewi,13.75917,100.53405
+RF.RTW.03,52.0,จุดวัดบึงมักกะสัน,Bueng Makkasan Water Receiving Building,ราชเทวี,Ratchathewi,13.75665,100.54839
+RF.SLG.01,27.0,สนข.สวนหลวง,Suan Luang District Office,สวนหลวง,Suan Luang,13.73043,100.65154
+RF.SLG.02,79.0,จุดวัด ค.ประเวศฯ-วัดขจรศิริ,"Khlong Prawet Burirom Measurement Point, Wat Khacharsiri",สวนหลวง,Suan Luang,13.71545,100.6415
+RF.SMI.01,15.0,สนข.สายไหม,Sai Mai District Office,สายไหม,Sai Mai,13.89531,100.6609
+RF.SMI.02,56.0,ปตร.คลองสองสายใต้,Khlong Song Sai Tai Water Gate,สายไหม,Sai Mai,13.92314,100.63447
+RF.SMI.03,57.0,ปตร.พระยาสุเรนทร์,Khlong Phraya Suren Water Gate,สายไหม,Sai Mai,13.92126,100.68741
+RF.SMI.04,50.0,จุดวัด ซ.แอนเน็กซ์,Soi Annex Measurement Point,สายไหม,Sai Mai,13.93786,100.62661
+RF.SPK.01,88.0,ส.คลองสำโรง,Khlong Samrong Pumping Station,อำเภอเมืองสมุทรปราการ,Mueang Samut Prakan District,13.64819,100.59514
+RF.SPS.01,25.0,สนข.สะพานสูง,Saphan Sung District Office,สะพานสูง,Saphan Sung,13.76881,100.68545
+RF.SPS.02,66.0,ปตร.คลองแสนแสบ-บางชัน,"Khlong Saen Saep Water Gate, Bang Chan",สะพานสูง,Saphan Sung,13.79734,100.70451
+RF.SPW.01,3.0,ท่าน้ำสวัสดี,Sawasdee Pier Pumping Station,สัมพันธวงศ์,Samphanthawong,13.73664,100.5096
+RF.STN.01,5.0,สนข.สาทร,Sathon District Office,สาทร,Sathon,13.70821,100.52641
+RF.STN.02,78.0,ส.คลองสาทร,Khlong Sathon Pumping Station,สาทร,Sathon,13.71839,100.51496
+RF.TBR.01,33.0,สนข.ธนบุรี,Thon Buri District Office,ธนบุรี,Thon Buri,13.72497,100.48558
+RF.TBR.02,114.0,ส.คลองสำเหร่,Khlong Samre Pumping Station,ธนบุรี,Thon Buri,13.7067,100.49646
+RF.TBR.03,116.0,ส.ดาวคะนอง,Khlong Dao Khanong Pumping Station,ธนบุรี,Thon Buri,13.6949,100.48758
+RF.TKU.01,42.0,สนข.ทุ่งครุ,Thung Khru District Office,ทุ่งครุ,Thung Khru,13.61135,100.50878
+RF.TKU.02,120.0,ปตร.คลองรางจาก-ถ.ประชาอุทิศ,"Khlong Rang Jak Water Gate, Thanon Pracha Uthit",ทุ่งครุ,Thung Khru,13.63494,100.50218
+RF.TLC.01,38.0,สนข.ตลิ่งชัน,Taling Chan District Office,ตลิ่งชัน,Taling Chan,13.77663,100.45653
+RF.TLC.02,107.0,ปตร.คลองบัว-ทางรถไฟ,"Khlong Bua Water Gate, Southern Railway",ตลิ่งชัน,Taling Chan,13.79974,100.41609
+RF.TLC.03,108.0,ส.คลองชักพระ,Khlong Chak Phra Pumping Station,ตลิ่งชัน,Taling Chan,13.77892,100.465
+RF.TWW.01,43.0,สนข.ทวีวัฒนา,Thawi Watthana District Office,ทวีวัฒนา,Thawi Watthana,13.77281,100.35324
+RF.TWW.02,106.0,ปตร.คลองทวีวัฒนา,Khlong Thawee Watthana Water Gate,ทวีวัฒนา,Thawi Watthana,13.80042,100.32959
+RF.TWW.03,126.0,ปตร.คลองขุนศรีฯ-ค.มหาสวัสดิ์,"Khlong Khun Si Buri Rak Water Gate, Khlong Maha Sawat",ทวีวัฒนา,Thawi Watthana,13.80244,100.3707
+RF.TWW.04,128.0,จุดวัด ค.ทวีฯ-ค.บางเชือกหนัง,"Khlong Thawi Watthana Measurement Point, Khlong Bang Chueak Nang",ทวีวัฒนา,Thawi Watthana,13.75037,100.35351
+RF.WTL.01,18.0,สนข.วังทองหลาง,Wang Thonglang District Office,วังทองหลาง,Wang Thonglang,13.76435,100.60553
+RF.WTL.02,67.0,ปตร.คลองลาดพร้าว,Khlong Lat Phrao Water Gate,วังทองหลาง,Wang Thonglang,13.79432,100.58933
+RF.WTL.03,69.0,ส.คลองเจ้าคุณสิงห์,Khlong Chao Khun Singh Pumping Station,วังทองหลาง,Wang Thonglang,13.7616,100.61525
+RF.WTN.01,29.0,สนข.วัฒนา,Watthana District Office,วัฒนา,Watthana,13.74248,100.58571
+RF.WTN.02,74.0,ส.แสนแสบ-คลองตัน,"Khlong Saen Saep Pumping Station, Khlong Tan",วัฒนา,Watthana,13.7411,100.5964
+RF.YNW.01,7.0,สนข.ยานนาวา,Yan Nawa District Office,ยานนาวา,Yan Nawa,13.69627,100.54222
+RF.YNW.02,90.0,ส.คลองช่องนนทรี,Chong Nonsi Pump Station,ยานนาวา,Yan Nawa,13.69493,100.54874
+RF.YNW.03,92.0,ปตร.คลองวัดด่าน,Khlong Wat Dan Water Gate,ยานนาวา,Yan Nawa,13.67071,100.54018

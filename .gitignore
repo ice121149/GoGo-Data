@@ -24,3 +24,15 @@ step1/output/04_detect/benchmark_preview/
 
 # หน้าเว็บวาด ROI ที่ฝังภาพไว้ (script สร้างอยู่ใน step1/output/_to_delete/to_delete_from_05/)
 step1/output/05_roi/roi_tool.html
+
+# ไฟล์ของ Claude Code + แผนส่วนตัว (ไม่อัปขึ้น GitHub)
+CLAUDE.md
+**/CLAUDE.md
+CLAUDE.local.md
+.claude/
+docs/plan.md
+
+# HTML ดิบจากเว็บฝน กทม. (ใหญ่ สร้างใหม่ได้ — zip ใส่ Google Drive แทน) · parquet ใน output/ commit ได้
+web-scrape/BMA-Rain/output/raw/
+web-scrape/BMA-Rain/output/*.log
+web-scrape/BMA-Rain/output/scrape_log.txt
