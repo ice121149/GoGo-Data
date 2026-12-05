@@ -1,0 +1,7 @@
+streamlit>=1.51
+pydeck>=0.9
+plotly>=6.0
+pandas>=2.0
+pyarrow>=15
+numpy
+pillow

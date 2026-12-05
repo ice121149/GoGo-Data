@@ -1,0 +1,23 @@
+# ธีมสว่างและมืด · ผู้ใช้สลับได้ที่เมนู ⋮ → Settings
+[theme]
+font = "sans-serif"
+baseRadius = "small"
+showSidebarBorder = true
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[theme.light]
+primaryColor = "#1757ac"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f6f9"
+textColor = "#191919"
+borderColor = "#e2e5ea"
+
+[theme.dark]
+primaryColor = "#6aabf1"
+backgroundColor = "#141414"
+secondaryBackgroundColor = "#1f1f1f"
+textColor = "#efefef"
+borderColor = "#333333"
+
+[server]
+headless = true

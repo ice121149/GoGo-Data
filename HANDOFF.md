@@ -24,8 +24,11 @@
 | A2 ฝน | `step1/11_a2_rain.py` | `step1/output/11_a2/summary.txt` | ✅ ภาพรวมไม่เพิ่ม · บางจุดอ่อนไหว (ดูข้อ 6.4) |
 | A3 บุคลิกจราจร | `step1/12_a3_cluster.py` | `step1/output/12_a3/a3_clusters.csv` | ✅ k = 4 (silhouette 0.21) |
 | A4 / A5 | `step1/13_a4_a5.py` | `step1/output/13_a4_a5/summary.txt` | ✅ ไม่มีความสัมพันธ์มีนัยสำคัญ |
+| Dashboard | `app/streamlit_app.py` (+ `app/data.py`, `app/pages/0–6`) | อ่าน output 01, 04, 05, 07, 09–13 (ไม่คำนวณใหม่) | ✅ 7 หน้า: สรุปผล · ความหนาแน่น · A1 · A2 · A3 · A4–A5 · คุณภาพข้อมูล · หัวข้อเป็นข้อสรุป · แผนที่ 2D (pydeck) + plotly · ธีมสว่าง/มืด |
 
-**ยังไม่ได้ทำ:** dashboard / สไลด์ / วิดีโอ
+**ยังไม่ได้ทำ:** สไลด์ / วิดีโอ
+
+**รัน dashboard:** `python -m pip install -r app/requirements.txt` (ครั้งแรก) แล้ว `python -m streamlit run app/streamlit_app.py` จาก `C:/GoGo-Data` · หน้าคุณภาพข้อมูลแท็บภาพตัวอย่างต้องมีโฟลเดอร์ `cctv_images/` (ไม่อยู่ใน git)
 
 **พิกัดกล้อง:** `cctv_info.csv` (ราก repo · 100 กล้อง · ตัดคอลัมน์ IP ออกแล้ว) · ถ้าจะรัน OSM ใหม่: `python web-scrape/OpenStreetMap/osm.py --cameras cctv_info.csv`
 

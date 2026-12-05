@@ -310,6 +310,27 @@ python3 step1/06_count_density.py --conf 0.3   # ลองเกณฑ์อื�
 | `12_a3_cluster.py` | K-means (k 3–6, silhouette) บน profile รายชั่วโมง 06–20 วันธรรมดา normalize max = 1 · อธิบายด้วย POI + Kruskal-Wallis | `a3_clusters.csv` (`area_cluster` ต่อกล้อง), `a3_profiles.png`, `a3_map.png` |
 | `13_a4_a5.py` | A4: Δ วันธรรมดา − วันหยุด ใน `school_window` (เฉพาะช่องแห้ง) vs `n_school` · A5: density peak วันธรรมดา vs Traffy 500 ม. · Spearman + bootstrap CI | `a4_spearman.csv`, `a5_spearman.csv`, `a4_scatter.png`, `a5_scatter.png` |
 
+### Dashboard (`../app/`) — Streamlit อ่านผลจาก `output/` โดยตรง ไม่คำนวณใหม่
+
+```
+python -m pip install -r app/requirements.txt     # ครั้งแรก (streamlit, pydeck, plotly, pillow)
+python -m streamlit run app/streamlit_app.py      # รันจาก C:/GoGo-Data → http://localhost:8501
+```
+
+ทุกหน้าใช้โครงเดียวกัน: หัวข้อ = ข้อสรุป · บรรทัดขอบเขตข้อมูล · KPI · กราฟหลัก 1 อัน · expander “ข้อมูลและวิธีคำนวณ” (ตาราง + ดาวน์โหลด CSV) · แผนที่ 2D (pydeck) · ไม่มีอีโมจิ
+
+| หน้า | ไฟล์ | ใช้ output |
+| --- | --- | --- |
+| สรุปผลการวิเคราะห์ (หน้าแรก): ข้อค้นพบ 6 ข้อ + workflow | `app/pages/0_summary.py` | ทุกโฟลเดอร์ |
+| ความหนาแน่นตามเวลาและพื้นที่: เส้นวันธรรมดา vs วันหยุด · แผนที่ + 10 จุดแน่นสุดตามช่วงเวลา · รายกล้อง | `app/pages/1_overview.py` | `07_fact`, `12_a3/a3_clusters.csv` |
+| A1 ความไม่สมดุลระหว่างทิศ: ตารางเกณฑ์ 3 ระดับ · timeline 9 คู่ · ขาเข้า vs ขาออก | `app/pages/2_direction.py` | `10_a1/*.csv` |
+| A2 ผลของฝน: forest plot 4 วิธี · 10 จุดอ่อนไหว + แผนที่ · lag | `app/pages/3_rain.py` | `11_a2/*.csv` |
+| A3 รูปแบบการจราจรรายจุด: small multiples 4 กลุ่ม · แผนที่เน้นกลุ่ม | `app/pages/4_clusters.py` | `12_a3/*.csv` |
+| A4–A5 โรงเรียนและเรื่องร้องเรียน: forest plot ρ 8 ความสัมพันธ์ · scatter | `app/pages/5_area_factors.py` | `13_a4_a5/*.csv` |
+| คุณภาพข้อมูลและแบบจำลอง: k ตามสภาพภาพ · ภาพจริง + bbox + ROI · coverage | `app/pages/6_data_quality.py` | `01_parse_qc`, `04_detect`, `05_roi`, `09_validation` |
+
+`app/data.py` = loader กลาง (cache) + ป้ายภาษาไทย + ชุดสีตามธีม + helper โครงหน้า/แผนที่/forest plot · ธีมสว่างและมืดตั้งใน `.streamlit/config.toml` (ผู้ใช้สลับที่เมนู ⋮ → Settings)
+
 ---
 
 ## วิธีรัน YOLO บน Mac
